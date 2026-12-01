@@ -10,6 +10,7 @@
 		25E735D5BB4AC9E4596F8870 /* EggsTrackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA9EED6A55EBF27802B11B1 /* EggsTrackApp.swift */; };
 		83B6CDB5AFAA064E64D960F9 /* incubation-tracker.html in Resources */ = {isa = PBXBuildFile; fileRef = 96FF624A5192F6649A2B9FC5 /* incubation-tracker.html */; };
 		8AD7884F1A0A0B55131F4E3D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 43A019C9BBE413A0283348F5 /* Assets.xcassets */; };
+		D695BD4952041B8286C222F1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BDD10D580D9D473A0847AB20 /* PrivacyInfo.xcprivacy */; };
 		E54A459D9A8EC88CE16D0319 /* WebContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55B3981D0FA6D7F7ED5A847 /* WebContainer.swift */; };
 /* End PBXBuildFile section */
 
@@ -18,6 +19,7 @@
 		43A019C9BBE413A0283348F5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4EA9EED6A55EBF27802B11B1 /* EggsTrackApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EggsTrackApp.swift; sourceTree = "<group>"; };
 		96FF624A5192F6649A2B9FC5 /* incubation-tracker.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "incubation-tracker.html"; sourceTree = "<group>"; };
+		BDD10D580D9D473A0847AB20 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		D55B3981D0FA6D7F7ED5A847 /* WebContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebContainer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -26,6 +28,7 @@
 			isa = PBXGroup;
 			children = (
 				43A019C9BBE413A0283348F5 /* Assets.xcassets */,
+				BDD10D580D9D473A0847AB20 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -135,6 +138,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				8AD7884F1A0A0B55131F4E3D /* Assets.xcassets in Resources */,
+				D695BD4952041B8286C222F1 /* PrivacyInfo.xcprivacy in Resources */,
 				83B6CDB5AFAA064E64D960F9 /* incubation-tracker.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -189,7 +193,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = JJ36678UPH;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -274,7 +278,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = JJ36678UPH;
 				ENABLE_NS_ASSERTIONS = NO;

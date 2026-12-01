@@ -9,7 +9,7 @@ struct WebContainer: UIViewControllerRepresentable {
     func updateUIViewController(_ vc: EggsWebViewController, context: Context) {}
 }
 
-final class EggsWebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+final class EggsWebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, UIScrollViewDelegate {
     private var webView: WKWebView!
 
     /// Runs after the page script: routes file downloads and sharing to the iOS share sheet,
@@ -42,6 +42,9 @@ final class EggsWebViewController: UIViewController, WKNavigationDelegate, WKUID
         config.allowsInlineMediaPlayback = true
         let ucc = WKUserContentController()
         ucc.add(WeakHandler(self), name: "native")
+        let info = Bundle.main.infoDictionary ?? [:]
+        let ver = "\(info["CFBundleShortVersionString"] as? String ?? "") (\(info["CFBundleVersion"] as? String ?? ""))"
+        ucc.addUserScript(WKUserScript(source: "window.APP_VERSION='\(ver)';window.IS_NATIVE_APP=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         ucc.addUserScript(WKUserScript(source: Self.bridgeJS, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         #if DEBUG
         ucc.addUserScript(WKUserScript(source: "window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(e.message+' @'+e.lineno)});", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -57,6 +60,16 @@ final class EggsWebViewController: UIViewController, WKNavigationDelegate, WKUID
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.scrollView.bounces = false
         webView.allowsLinkPreview = false
+        // Behave like an app, not a web page: no pinch / double-tap zoom, no back-forward swipes,
+        // no page-level scroll indicators (each screen scrolls itself).
+        webView.allowsBackForwardNavigationGestures = false
+        webView.scrollView.delegate = self
+        webView.scrollView.pinchGestureRecognizer?.isEnabled = false
+        webView.scrollView.minimumZoomScale = 1
+        webView.scrollView.maximumZoomScale = 1
+        webView.scrollView.showsVerticalScrollIndicator = false
+        webView.scrollView.showsHorizontalScrollIndicator = false
+        if #available(iOS 16.0, *) { webView.isFindInteractionEnabled = false }
         #if DEBUG
         if #available(iOS 16.4, *) { webView.isInspectable = true }
         #endif
@@ -69,8 +82,28 @@ final class EggsWebViewController: UIViewController, WKNavigationDelegate, WKUID
         webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
     }
 
+    // WKWebView can report env(safe-area-inset-*) as 0 on the first screen after launch,
+    // so hand the real insets to the page as CSS variables (--sat / --sab).
+    private var sentInsets: UIEdgeInsets?
+    private func pushSafeArea(force: Bool = false) {
+        guard let wv = webView else { return }
+        let i = view.window?.safeAreaInsets ?? view.safeAreaInsets
+        if !force && i == sentInsets { return }
+        sentInsets = i
+        wv.evaluateJavaScript("document.documentElement.style.setProperty('--sat','\(i.top)px');document.documentElement.style.setProperty('--sab','\(i.bottom)px');", completionHandler: nil)
+    }
+    override func viewSafeAreaInsetsDidChange() { super.viewSafeAreaInsetsDidChange(); pushSafeArea() }
+    override func viewDidLayoutSubviews() { super.viewDidLayoutSubviews(); pushSafeArea() }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        pushSafeArea(force: true)
         #if DEBUG
+        // Screenshot automation (simulator only): `simctl launch … -demoFile /path/demo.js`
+        // runs that script after each page load (it seeds sample data and opens a screen).
+        if let path = UserDefaults.standard.string(forKey: "demoFile"),
+           let js = try? String(contentsOfFile: path, encoding: .utf8) {
+            webView.evaluateJavaScript(js, completionHandler: nil)
+        }
         webView.evaluateJavaScript("document.title+'|'+document.querySelectorAll('.egg,.empty').length+'|'+(window.__errs||[]).join(' ;; ')") { r, e in
             NSLog("EGGSDBG %@ %@", String(describing: r), String(describing: e))
         }
@@ -78,6 +111,15 @@ final class EggsWebViewController: UIViewController, WKNavigationDelegate, WKUID
     }
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { NSLog("EGGSDBG fail %@", error.localizedDescription) }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { NSLog("EGGSDBG failprov %@", error.localizedDescription) }
+
+    // MARK: No zooming
+    func viewForZooming(in scrollView: UIScrollView) -> UIView? { nil }
+
+    // MARK: No web long-press menus (Open / Copy Link / Save Image …)
+    func webView(_ webView: WKWebView, contextMenuConfigurationForElement elementInfo: WKContextMenuElementInfo,
+                 completionHandler: @escaping (UIContextMenuConfiguration?) -> Void) {
+        completionHandler(nil)
+    }
 
     // MARK: Links — anything that isn't the bundled page opens in Safari
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,

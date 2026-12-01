@@ -10,7 +10,7 @@ settings:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
     DEVELOPMENT_TEAM: JJ36678UPH
     CODE_SIGN_STYLE: Automatic
 
@@ -21,6 +21,8 @@ targets:
     sources:
       - path: EggsTrack/Sources
       - path: EggsTrack/Resources/Assets.xcassets
+      - path: EggsTrack/Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
       # The same page the PWA serves — one source of truth for both.
       - path: ../incubation-tracker.html
         buildPhase: resources
