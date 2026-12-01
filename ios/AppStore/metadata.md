@@ -182,6 +182,7 @@ Native iOS features: share sheet for sharing and data export, document import, c
 ## Checklist
 
 - [ ] Sign in to App Store Connect in Xcode → Settings → Accounts
+- [ ] Register the bundle ID first: developer.apple.com → Certificates, Identifiers & Profiles → Identifiers → + → App IDs → App → Explicit `com.sayedbaqer.eggstrack`, description "Eggs Track", no capabilities (development builds used the wildcard `*` profile, so it was never registered)
 - [ ] Create the app in App Store Connect (My Apps → + → New App) with bundle ID `com.sayedbaqer.eggstrack`
 - [ ] Merge `privacy.html` and `support.html` to `main` so the URLs above go live on GitHub Pages
 - [ ] Upload the build (archive → Distribute App → App Store Connect)
