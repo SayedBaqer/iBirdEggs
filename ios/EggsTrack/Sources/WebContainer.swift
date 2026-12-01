@@ -19,7 +19,7 @@ final class EggsWebViewController: UIViewController, WKNavigationDelegate, WKUID
       var post=function(m){ window.webkit.messageHandlers.native.postMessage(m); };
       window.download=function(text,mime,fn){ post({type:'file',text:String(text),name:fn||'export.txt'}); };
       window.exportData=function(){
-        var out={v:1,exportedAt:new Date().toISOString(),eggs:eggs,incubators:incubators};
+        var out=window.exportPayload?exportPayload():{v:1,exportedAt:new Date().toISOString(),eggs:eggs,incubators:incubators};
         post({type:'file',text:JSON.stringify(out,null,2),name:'eggs-track-'+today()+'.json'});
       };
       // Keep the status bar + native alerts in step with the in-app Appearance setting

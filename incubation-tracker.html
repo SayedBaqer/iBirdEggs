@@ -359,6 +359,38 @@ applyTheme();
   .tourcard button{background:#fff;color:#c96500;font-weight:700;font-size:15px;border-radius:999px;padding:10px 16px;flex:none;}
   .copy{text-align:center;font-size:13px;color:var(--muted);margin:26px 0 8px;line-height:1.6;}
   .copy a{color:var(--heat);text-decoration:none;}
+
+  /* ===== batches ===== */
+  .pill.heat,.egg .eggic.heat{background:var(--heat-soft);color:var(--heat);}
+  .tabbar button{font-size:10px;}
+  .stepper.edit input{pointer-events:auto;cursor:text;}
+  .funnel{padding:14px 14px 10px;}
+  .frow{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:10px;margin-bottom:9px;}
+  .frow .fl{font-size:13px;color:var(--muted);}
+  .frow .fbar{height:12px;background:var(--fill);border-radius:6px;overflow:hidden;}
+  .frow .fbar i{display:block;height:100%;border-radius:6px;transition:width .5s var(--ease);}
+  .frow .fv{font-family:var(--round);font-weight:700;font-size:17px;min-width:64px;text-align:end;font-variant-numeric:tabular-nums;}
+  .frow .fv small{font-size:12px;color:var(--muted);font-weight:500;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;}
+  .chip2{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--panel);color:var(--muted);box-shadow:var(--shadow);}
+  .chip2 svg.i{width:14px;height:14px;}
+  .chip2.done{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);box-shadow:none;}
+  .chip2.due{color:#fff;background:var(--slow);}
+  .kvgroup .kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:16px;position:relative;}
+  .kvgroup .kv+.kv::before{content:"";position:absolute;top:0;inset-inline-start:16px;inset-inline-end:0;border-top:.5px solid var(--line);}
+  .kvgroup .kv span{color:var(--ink2);}
+  .kvgroup .kv small{color:var(--muted);font-size:12px;}
+  .kvgroup .kv b{font-family:var(--round);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .insight{display:flex;gap:12px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--ink2);position:relative;}
+  .insight+.insight::before{content:"";position:absolute;top:0;inset-inline-start:50px;inset-inline-end:0;border-top:.5px solid var(--line);}
+  .insight .idot{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;margin-top:1px;}
+  .insight .idot svg.i{width:14px;height:14px;}
+  .switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border-radius:10px;padding:10px 12px;margin:16px 0 0;font-size:16px;color:var(--ink);text-transform:none;letter-spacing:0;}
+  .switch{appearance:none;-webkit-appearance:none;width:51px;height:31px;min-height:0;padding:0;border-radius:16px;background:var(--fill);position:relative;flex:none;transition:background .2s;cursor:pointer;}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s var(--ease);}
+  .switch:checked{background:var(--ok);}
+  .switch:checked::after{transform:translateX(20px);}
+  .switch:focus{box-shadow:none;}
 </style>
 </head>
 <body>
@@ -389,6 +421,12 @@ applyTheme();
     <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></g></symbol>
     <symbol id="i-turn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1L20.5 8.5M20.5 3.5v5h-5"/></symbol>
+    <symbol id="i-eggs" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8.6 5.5C6.3 5.5 4.4 9 4.4 12.1c0 3 1.9 5.1 4.2 5.1s4.2-2.1 4.2-5.1C12.8 9 10.9 5.5 8.6 5.5z"/><path d="M14.2 8.6c.6-.6 1.2-.9 1.9-.9 2 0 3.6 3 3.6 5.7 0 2.6-1.6 4.4-3.6 4.4-1.3 0-2.4-.7-3-2"/></g></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z"/></g></symbol>
+    <symbol id="i-chick" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13.5l2 1.6 2-1.6 2 1.6 2-1.6 2 1.6 2-1.6 2 1.6 1-.8"/><path d="M5 13.5V15a7 7 0 0 0 14 0v-1.5"/><circle cx="12" cy="7" r="3.5"/><path d="M15.5 7h2"/></g></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2A3 3 0 0 0 12 8c-1.7 0-3 .9-3 2s1.3 1.6 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-2.8-1.2M12 6.5V8M12 16v1.5"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2 5.6 5.5 2-5.5 2-2 5.6-2-5.6-5.5-2 5.5-2zM18.5 15l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
   </defs>
 </svg>
 
@@ -458,6 +496,7 @@ applyTheme();
 <!-- TAB BAR -->
 <nav class="tabbar"><div class="tabs">
   <button data-tab="home" class="on" onclick="showTab('home')"><svg class="i"><use href="#i-egg"/></svg><span id="tb_home"></span></button>
+  <button data-tab="batchScreen" onclick="showTab('batchScreen')"><svg class="i"><use href="#i-eggs"/></svg><span data-t="tabBatches"></span></button>
   <button data-tab="incScreen" onclick="showTab('incScreen')"><svg class="i"><use href="#i-box"/></svg><span id="tb_inc"></span></button>
   <button data-tab="infoScreen" onclick="showTab('infoScreen')"><svg class="i"><use href="#i-book"/></svg><span id="tb_guide"></span></button>
   <button data-tab="settingsScreen" onclick="showTab('settingsScreen')"><svg class="i"><use href="#i-gear"/></svg><span id="tb_settings"></span></button>
@@ -580,6 +619,166 @@ applyTheme();
   </div>
 </div>
 
+
+<!-- ===================== BATCHES ===================== -->
+<!-- TAB: BATCHES -->
+<div class="pane" id="batchScreen">
+  <div class="swrap">
+    <div class="navbar">
+      <div class="navtitle"><span data-t="tabBatches"></span></div>
+      <div class="navspacer"></div>
+      <button class="navbtn circle" onclick="openBatchModal()" aria-label="New batch"><svg class="i"><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="largetitle"><h1 data-t="tabBatches"></h1></div>
+    <div id="batchBody"></div>
+  </div>
+</div>
+
+<!-- BATCH DETAIL (pushed) -->
+<div class="screen" id="batchDetail">
+  <div class="swrap">
+    <div class="navbar">
+      <button class="back" onclick="closeBatch()"><svg class="i"><use href="#i-chevl"/></svg><span data-t="tabBatches"></span></button>
+      <div class="navtitle"><span id="bdNav"></span></div>
+      <div class="navspacer"></div>
+      <button class="iconbtn" onclick="exportBatchICS(currentBatchId)" aria-label="Calendar"><svg class="i"><use href="#i-cal"/></svg></button>
+      <button class="iconbtn" onclick="shareBatch(currentBatchId)" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button>
+      <button class="iconbtn" onclick="openBatchModal(currentBatchId)" aria-label="Edit"><svg class="i"><use href="#i-pencil"/></svg></button>
+    </div>
+    <div class="hero"><h2 id="bdName">—</h2><div class="sp" id="bdSp">—</div></div>
+    <div id="batchDetailBody"></div>
+  </div>
+</div>
+
+<!-- BATCH MODAL -->
+<div class="modal" id="batchModal">
+  <div class="sheet">
+    <button class="sheetclose" onclick="closeModal('batchModal')">✕</button>
+    <div class="grab"></div>
+    <h3 id="batchModalTitle">—</h3>
+    <p class="hint" data-t="bHint"></p>
+    <label data-t="bNameL"></label><input id="b_name">
+    <label data-t="speciesL"></label>
+    <select id="b_species" onchange="applyBatchSpecies()"></select>
+    <div class="two">
+      <div><label data-t="bCountL"></label><div class="stepper edit"><button class="sbtn" onclick="stepVal('b_count',-1,1,null)">−</button><input id="b_count" inputmode="numeric" value="10"><button class="sbtn" onclick="stepVal('b_count',1,1,null)">+</button></div></div>
+      <div><label data-t="dateL"></label><input id="b_date" type="date"></div>
+    </div>
+    <div class="two">
+      <div><label data-t="daysL"></label><input id="b_days" type="text" inputmode="numeric"></div>
+      <div><label data-t="pipL"></label><input id="b_pip" type="text" inputmode="numeric"></div>
+    </div>
+    <div class="two">
+      <div><label data-t="targetL"></label><input id="b_target" type="text" inputmode="decimal"></div>
+      <div><label data-t="incubatorL"></label><select id="b_incubator"></select></div>
+    </div>
+    <label data-t="bFreshL"></label>
+    <div class="two">
+      <div><input id="b_freshTotal" type="text" inputmode="decimal" data-ph="totalG"></div>
+      <div><input id="b_freshN" type="text" inputmode="numeric" data-ph="eggsOnScale"></div>
+    </div>
+    <p class="hint" style="margin-top:8px" data-t="bFreshHint"></p>
+    <button class="savebtn" onclick="saveBatch()" data-t="saveBatch"></button>
+    <button class="delbtn" id="batchDelBtn" style="display:none" onclick="deleteBatch()" data-t="delBatch"></button>
+  </div>
+</div>
+
+<!-- CANDLING MODAL -->
+<div class="modal" id="candleModal">
+  <div class="sheet">
+    <button class="sheetclose" onclick="closeModal('candleModal')">✕</button>
+    <div class="grab"></div>
+    <h3 data-t="candleTitle"></h3>
+    <p class="hint" id="candleHint"></p>
+    <label data-t="mdateL"></label><input id="c_date" type="date" onchange="refreshCandleHint()">
+    <label data-t="clearL"></label>
+    <div class="stepper edit"><button class="sbtn" onclick="stepVal('c_clear',-1,0,null)">−</button><input id="c_clear" inputmode="numeric" value="0"><button class="sbtn" onclick="stepVal('c_clear',1,0,null)">+</button></div>
+    <label data-t="earlyL"></label>
+    <div class="stepper edit"><button class="sbtn" onclick="stepVal('c_early',-1,0,null)">−</button><input id="c_early" inputmode="numeric" value="0"><button class="sbtn" onclick="stepVal('c_early',1,0,null)">+</button></div>
+    <label data-t="otherL"></label>
+    <div class="stepper edit"><button class="sbtn" onclick="stepVal('c_other',-1,0,null)">−</button><input id="c_other" inputmode="numeric" value="0"><button class="sbtn" onclick="stepVal('c_other',1,0,null)">+</button></div>
+    <label data-t="noteL"></label><input id="c_note">
+    <button class="savebtn" onclick="saveCandle()" data-t="saveCandle"></button>
+    <button class="delbtn" id="candleDelBtn" style="display:none" onclick="delCandle(currentBatchId,editCandleId,true)" data-t="delRecord"></button>
+  </div>
+</div>
+
+<!-- SAMPLE WEIGH MODAL -->
+<div class="modal" id="sampleModal">
+  <div class="sheet">
+    <button class="sheetclose" onclick="closeModal('sampleModal')">✕</button>
+    <div class="grab"></div>
+    <h3 data-t="sampleTitle"></h3>
+    <p class="hint" data-t="sampleHint"></p>
+    <div class="two">
+      <div><label data-t="totalG"></label><input id="s_total" type="text" inputmode="decimal" oninput="refreshSampleAvg()"></div>
+      <div><label data-t="eggsOnScale"></label><div class="stepper edit"><button class="sbtn" onclick="stepVal('s_n',-1,1,null);refreshSampleAvg()">−</button><input id="s_n" inputmode="numeric" value="5" oninput="refreshSampleAvg()"><button class="sbtn" onclick="stepVal('s_n',1,1,null);refreshSampleAvg()">+</button></div></div>
+    </div>
+    <p class="hint" id="sampleAvg" style="margin:8px 4px 0"></p>
+    <label data-t="mdateL"></label><input id="s_date" type="date">
+    <div class="two" id="sampleEnv">
+      <div><label data-t="mrhL"></label><div class="stepper"><button class="sbtn" onclick="stepVal('s_rh',-1,20,95)">−</button><input id="s_rh" readonly><button class="sbtn" onclick="stepVal('s_rh',1,20,95)">+</button></div></div>
+      <div><label data-t="mtempL"></label><div class="stepper"><button class="sbtn" onclick="stepVal('s_temp',-0.1,35,40)">−</button><input id="s_temp" readonly><button class="sbtn" onclick="stepVal('s_temp',0.1,35,40)">+</button></div></div>
+    </div>
+    <label class="switchrow"><span data-t="isFreshL"></span><input type="checkbox" id="s_fresh" class="switch" onchange="document.getElementById('sampleEnv').style.display=this.checked?'none':''"></label>
+    <button class="savebtn" onclick="saveSample()" data-t="saveMeas"></button>
+    <button class="delbtn" id="sampleDelBtn" style="display:none" onclick="delSample(currentBatchId,editSampleId,true)" data-t="delRecord"></button>
+  </div>
+</div>
+
+<!-- HATCH MODAL -->
+<div class="modal" id="hatchModal">
+  <div class="sheet">
+    <button class="sheetclose" onclick="closeModal('hatchModal')">✕</button>
+    <div class="grab"></div>
+    <h3 data-t="hatchTitle"></h3>
+    <p class="hint" id="hatchHint"></p>
+    <div class="two">
+      <div><label data-t="hatchedL"></label><div class="stepper edit"><button class="sbtn" onclick="stepVal('h_hatched',-1,0,null);refreshHatchHint()">−</button><input id="h_hatched" inputmode="numeric" value="0" oninput="refreshHatchHint()"><button class="sbtn" onclick="stepVal('h_hatched',1,0,null);refreshHatchHint()">+</button></div></div>
+      <div><label data-t="hatchDateL"></label><input id="h_date" type="date"></div>
+    </div>
+    <p class="hint" id="hatchCalc" style="margin:8px 4px 0"></p>
+    <label data-t="breakoutL" style="margin-top:18px;font-weight:600;color:var(--ink)"></label>
+    <label data-t="hClearL"></label>
+    <div class="stepper edit"><button class="sbtn" onclick="stepVal('h_clear',-1,0,null)">−</button><input id="h_clear" inputmode="numeric" value="0"><button class="sbtn" onclick="stepVal('h_clear',1,0,null)">+</button></div>
+    <label data-t="hDeadL"></label>
+    <div class="stepper edit"><button class="sbtn" onclick="stepVal('h_dead',-1,0,null)">−</button><input id="h_dead" inputmode="numeric" value="0"><button class="sbtn" onclick="stepVal('h_dead',1,0,null)">+</button></div>
+    <label data-t="hPipL"></label>
+    <div class="stepper edit"><button class="sbtn" onclick="stepVal('h_pipped',-1,0,null)">−</button><input id="h_pipped" inputmode="numeric" value="0"><button class="sbtn" onclick="stepVal('h_pipped',1,0,null)">+</button></div>
+    <button class="savebtn" onclick="saveHatch()" data-t="saveHatch"></button>
+    <button class="delbtn" id="hatchDelBtn" style="display:none" onclick="clearHatch()" data-t="clearHatch"></button>
+  </div>
+</div>
+
+<!-- COST MODAL -->
+<div class="modal" id="costModal">
+  <div class="sheet">
+    <button class="sheetclose" onclick="closeModal('costModal')">✕</button>
+    <div class="grab"></div>
+    <h3 data-t="costTitle"></h3>
+    <p class="hint" data-t="costHint"></p>
+    <div class="two">
+      <div><label data-t="currencyL"></label><input id="k_currency" autocapitalize="characters" maxlength="4"></div>
+      <div><label data-t="eggPriceL"></label><input id="k_eggPrice" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <div class="two">
+      <div><label data-t="wattsL"></label><input id="k_watts" type="text" inputmode="decimal" placeholder="60"></div>
+      <div><label data-t="kwhL"></label><input id="k_kwh" type="text" inputmode="decimal" placeholder="0.016"></div>
+    </div>
+    <div class="two">
+      <div><label data-t="shareL"></label><input id="k_share" type="text" inputmode="decimal" placeholder="100"></div>
+      <div><label data-t="otherCostL"></label><input id="k_other" type="text" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <p class="hint" style="margin-top:8px" id="costEnergyCalc"></p>
+    <div class="two">
+      <div><label data-t="saleL"></label><input id="k_sale" type="text" inputmode="decimal" placeholder="0"></div>
+      <div><label data-t="soldL"></label><input id="k_sold" type="text" inputmode="numeric"></div>
+    </div>
+    <p class="hint" style="margin-top:8px" data-t="soldHint"></p>
+    <button class="savebtn" onclick="saveCost()" data-t="saveCost"></button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -643,7 +842,7 @@ const T={
   cloneIcon:"⎘", cloneTip:"Clone egg (same settings, new weight)", editTip:"Edit egg", addWeightTip:"Add weigh-in",
   cloneBtn:"Clone",
   dataTitle:"Data", exportBtn:"Export data", importBtn:"Import data",
-  importedMsg:"{e} egg(s), {i} incubator(s) added.",
+  importedMsg:"{e} egg(s), {b} batch(es), {i} incubator(s) added.",
   eggHint:"Pick a species to auto-fill incubation days & target loss — override anything.",
   nameL:"Label / ID", speciesL:"Species", freshL:"Fresh weight (g)", dateL:"Set date (day 0)",
   daysL:"Incub. days", targetL:"Target loss %", pipL:"Pip day (loss target by)", tempL:"Set temp °C",
@@ -743,7 +942,7 @@ const T={
   cloneIcon:"⎘", cloneTip:"نسخ البيضة (نفس الإعدادات، وزن جديد)", editTip:"تعديل البيضة", addWeightTip:"إضافة وزن",
   cloneBtn:"نسخ",
   dataTitle:"البيانات", exportBtn:"تصدير البيانات", importBtn:"استيراد البيانات",
-  importedMsg:"تمت إضافة {e} بيضة و{i} حاضنة.",
+  importedMsg:"تمت إضافة {e} بيضة و{b} دفعة و{i} حاضنة.",
   eggHint:"اختر النوع لملء أيام التحضين ونسبة الفقد تلقائيًا — يمكنك تعديل أي قيمة.",
   nameL:"الاسم / المعرّف", speciesL:"النوع", freshL:"الوزن الطازج (غ)", dateL:"تاريخ الوضع (اليوم 0)",
   daysL:"أيام التحضين", targetL:"نسبة الفقد ٪", pipL:"يوم النقر (هدف الفقد عنده)", tempL:"الحرارة °م",
@@ -1190,9 +1389,9 @@ function gridHTML(e,a){
     <div class="stat"><div class="l">${t("nextWeigh")}</div><div class="v">${a.nextDay==null?"—":a.nextDay}<small>${a.nextDay==null?"":" · "+fmtD(a.nextDate)}</small></div></div>
   </div>`;
 }
-function chartHTML(e){
+function chartHTML(e,cid){
   return `<div class="chartcard"><div class="chart-h">${t("chartT")}</div>
-    <canvas id="chart" height="220"></canvas>
+    <canvas id="${cid||"chart"}" height="220"></canvas>
     <div class="legend">
       <span><i class="band" style="background:color-mix(in srgb,var(--ok) 25%,transparent)"></i>${t("band")}</span>
       <span><i style="background:var(--heat)"></i>${t("idealLine",{x:e.target})}</span>
@@ -1256,8 +1455,8 @@ function tableHTML(e,a){
 }
 
 /* ============ chart ============ */
-function drawChart(e,a){
-  const cv=document.getElementById("chart"); if(!cv) return;
+function drawChart(e,a,cid){
+  const cv=document.getElementById(cid||"chart"); if(!cv) return;
   const dpr=window.devicePixelRatio||1, cssW=cv.clientWidth, cssH=220;
   cv.width=cssW*dpr; cv.height=cssH*dpr; const x=cv.getContext("2d"); x.scale(dpr,dpr);
   const W=cssW,H=cssH,pad={l:34,r:10,t:12,b:24}, p=a.p, D=e.days;
@@ -1425,11 +1624,12 @@ function quickDeleteEgg(id){
 /* ============ incubators ============ */
 function openIncList(){ showTab("incScreen"); }
 function closeIncList(){ showTab("home"); }
-const TABS=["home","incScreen","infoScreen","settingsScreen"];
+const TABS=["home","batchScreen","incScreen","infoScreen","settingsScreen"];
 function showTab(id){
   if(id==="incScreen") renderIncList();
   else if(id==="infoScreen") renderInfo();
   else if(id==="settingsScreen") renderSettings();
+  else if(id==="batchScreen") renderBatchList();
   else renderList();
   const already=document.getElementById(id).classList.contains("open");
   TABS.forEach(tid=>document.getElementById(tid).classList.toggle("open",tid===id));
@@ -1632,6 +1832,9 @@ const INFO_EN=`
 <h3>Turning</h3>
 <p>Turning stops the embryo sticking to the shell membrane. The angle that matters is <b>~43–45° from vertical, each way</b> [12][14][15] — hand-turners tilt to that point, cradle/rocker turners swing through it, roller turners rotate continuously.</p>
 <p>Frequency matters more than most people expect: poultry trials show hatchability drops <b>~6.6% at 12×/day, ~15.5% at 6×/day, ~19.7% at 3×/day</b> versus a 24×/day baseline [12]. For hand-turning that means <b>5–7 times/day minimum, an odd number</b> so the egg ends each night on the side it didn't sleep on before [13][14]. Parrot-specific sources note parrot eggs are often turned even more frequently than poultry, especially in week 1 [3][7]. Always stop turning at lockdown.</p>
+<h3>Batches: candling &amp; hatch rate</h3>
+<p>Candle at about <b>25%</b> of incubation (clear eggs = infertile), again at about <b>55%</b> (remove early dead with a blood ring), and once more just before lockdown. The standard measures are <b>Fertility</b> = fertile ÷ set, <b>Hatch of fertile</b> = hatched ÷ fertile (your incubation score; 80–90% is good) and <b>Hatch of set</b> = hatched ÷ set (the overall result).</p>
+<p>Breaking open the unhatched eggs after the hatch shows <i>when</i> they failed: early deaths point to storage and handling; late deaths and pipped-not-hatched point to humidity and temperature.</p>
 <div class="note" style="border-color:#c0392b33;background:#c0392b11">
   <b>⚠️ Disclaimer</b><br>
   Eggs Track is provided for informational and reference purposes only. The data, schedules, and recommendations generated by this app are based on published research and general best practices, but incubation outcomes depend on many variables beyond any app's control — including egg fertility, incubator calibration, species variation, and husbandry conditions.<br><br>
@@ -1657,6 +1860,9 @@ const INFO_AR=`
 <h3>التقليب</h3>
 <p>التقليب يمنع التصاق الجنين بغشاء القشرة. الزاوية المهمة هي <b>~43–45° عن الوضع الرأسي لكل جهة</b> [12][14][15] — المُقلِّب اليدوي يميل إلى تلك النقطة، والمُقلِّب الأرجوحي يتمايل خلالها، والمُدوِّر الأسطواني يدور باستمرار.</p>
 <p>التكرار أهم مما يتوقّع كثيرون: تجارب الدواجن تُظهر أن الفقس ينخفض <b>~6.6٪ عند 12 مرة/يوم، ~15.5٪ عند 6 مرات/يوم، ~19.7٪ عند 3 مرات/يوم</b> مقارنة بأساس 24 مرة/يوم [12]. للتقليب اليدوي يعني ذلك <b>5–7 مرات/يوم كحد أدنى، بعدد فردي</b> لتنتهي البيضة كل ليلة على جانب مختلف عن الليلة السابقة [13][14]. مصادر خاصة بالببغاوات تذكر أن بيضها يُقلَّب أحيانًا أكثر من الدواجن، خصوصًا في الأسبوع الأول [3][7]. يتوقف التقليب دائمًا عند الإغلاق.</p>
+<h3>الدفعات: الفحص بالضوء ونسبة الفقس</h3>
+<p>افحص بالضوء عند نحو <b>25٪</b> من مدة التحضين (البيض الصافي = غير مخصّب)، ثم عند نحو <b>55٪</b> (استبعد النافق مبكرًا ذا حلقة الدم)، ومرة أخيرة قبل الإغلاق مباشرة. المقاييس المعيارية: <b>الخصوبة</b> = المخصّب ÷ الموضوع، <b>الفقس من المخصّب</b> = الفاقس ÷ المخصّب (تقييم التحضين؛ 80–90٪ جيد)، و<b>الفقس من الموضوع</b> = الفاقس ÷ الموضوع (النتيجة الكلية).</p>
+<p>كسر البيض غير الفاقس بعد الفقس يكشف <i>متى</i> فشل: النفوق المبكر يشير إلى التخزين والتداول، والنفوق المتأخر والنقر دون فقس يشيران إلى الرطوبة والحرارة.</p>
 <div class="note" style="border-color:#c0392b33;background:#c0392b11">
   <b>⚠️ إخلاء مسؤولية</b><br>
   تطبيق Eggs Track مُقدَّم لأغراض المعلومات والمرجعية فحسب. البيانات والجداول والتوصيات التي يولّدها هذا التطبيق مستندة إلى أبحاث منشورة وممارسات عامة، غير أن نتائج التحضين تتوقف على متغيرات عديدة خارج نطاق أي تطبيق — منها خصوبة البيضة، ومعايرة الحاضنة، وتباين الأنواع، وظروف الرعاية.<br><br>
@@ -1726,6 +1932,7 @@ const TOUR_STEPS={
     {icon:"📋",title:"Day-by-Day Schedule",body:"Open any egg and scroll down to the <b>Schedule</b> table. Each row shows the target temp, recommended humidity, and ideal weight for that exact day.",ex:null},
     {icon:"📦",title:"Manage Incubators",body:'Open the <b>Incubators</b> tab to add machines. Assign each egg to an incubator to monitor multiple machines and see how well settings match each egg\'s needs.',ex:null},
     {icon:"🐣",title:"Lockdown & Hatching",body:"Near pip day the egg enters <b>Lockdown</b>. Stop turning, lay the egg flat, raise humidity to 65–70%, and wait. The schedule and guidance update automatically.",ex:null},
+    {icon:"🧺",title:"Batches & Hatch Rate",body:'Use the <b>Batches</b> tab for a whole tray: candle and remove clear or dead eggs (as many times as you need), record the hatch, and get fertility, hatch rate, cost per chick and profit. You can also weigh a sample of eggs together to steer humidity.',ex:null},
     {icon:"💾",title:"Backup & Share",body:'Go to <b>Settings</b> → <b>Export data</b> to save a backup file. Share it with another device or breeder who can <b>Import</b> it — all eggs and incubators transfer in one tap.',ex:null},
   ],
   ar:[
@@ -1744,6 +1951,7 @@ const TOUR_STEPS={
     {icon:"📋",title:"الجدول اليومي",body:"افتح أي بيضة ومرّر للأسفل لرؤية جدول <b>الجدول</b>. كل صف يُظهر الحرارة المستهدفة والرطوبة الموصى بها والوزن المثالي لذلك اليوم.",ex:null},
     {icon:"📦",title:"إدارة الحاضنات",body:'افتح تبويب <b>الحاضنات</b> لإضافة أجهزة. خصّص كل بيضة لحاضنة لمتابعة أجهزة متعددة ورؤية مدى توافق الإعدادات مع احتياج كل بيضة.',ex:null},
     {icon:"🐣",title:"الإغلاق والفقس",body:"قُرب يوم النقر تدخل البيضة مرحلة <b>الإغلاق</b>. أوقف التقليب، ضع البيضة مسطّحة، ارفع الرطوبة إلى 65–70٪، وانتظر. الجدول والإرشادات تُحدَّث تلقائيًا.",ex:null},
+    {icon:"🧺",title:"الدفعات ونسبة الفقس",body:'استخدم تبويب <b>الدفعات</b> لصينية كاملة: افحص بالضوء واستبعد البيض الصافي أو النافق (بقدر ما تحتاج من مرات)، سجّل الفقس، واحصل على الخصوبة ونسبة الفقس وتكلفة الفرخ والربح. ويمكنك وزن عينة من البيض معًا لضبط الرطوبة.',ex:null},
     {icon:"💾",title:"النسخ الاحتياطي والمشاركة",body:'اذهب إلى <b>الإعدادات</b> ← <b>تصدير البيانات</b> لحفظ نسخة احتياطية. شاركها مع جهاز آخر أو مربٍّ آخر يستطيع <b>الاستيراد</b> — كل البيضات والحاضنات تنتقل بضغطة واحدة.',ex:null},
   ]
 };
@@ -1808,7 +2016,7 @@ function renderTourStep(){
 
 /* ============ export / import ============ */
 function exportData(){
-  const out={v:1,exportedAt:new Date().toISOString(),eggs:eggs,incubators:incubators};
+  const out=exportPayload();
   const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
@@ -1826,14 +2034,17 @@ function importData(){
         const d=JSON.parse(ev.target.result);
         const inEggs=Array.isArray(d.eggs)?d.eggs:[];
         const inIncs=Array.isArray(d.incubators)?d.incubators:[];
-        if(!inEggs.length&&!inIncs.length){alert("No data found in file.");return;}
+        const inBatches=Array.isArray(d.batches)?d.batches:[];
+        if(!inEggs.length&&!inIncs.length&&!inBatches.length){alert("No data found in file.");return;}
         const existIds=new Set(eggs.map(e=>e.id));
         const existIncIds=new Set(incubators.map(i=>i.id));
         let ae=0,ai=0;
         inEggs.forEach(e=>{if(e&&e.id&&!existIds.has(e.id)){eggs.push(e);ae++;}});
         inIncs.forEach(i=>{if(i&&i.id&&!existIncIds.has(i.id)){incubators.push(i);ai++;}});
-        save(); saveIncs(); renderList();
-        alert(t("importedMsg",{e:ae,i:ai}));
+        const existB=new Set(batches.map(b=>b.id)); let ab=0;
+        inBatches.forEach(b=>{if(b&&b.id&&!existB.has(b.id)){batches.push(b);ab++;}});
+        save(); saveIncs(); saveBatches(); renderList(); renderBatchList();
+        alert(t("importedMsg",{e:ae,i:ai,b:ab}));
       }catch(e){alert("Invalid file.");}
     };
     r.readAsText(f);
@@ -1897,6 +2108,703 @@ function enableScreenBackSwipe(screenEl,closeFn){
 }
 enableScreenBackSwipe(document.getElementById("detail"),closeDetail);
 enableScreenBackSwipe(document.getElementById("incDetail"),closeIncDetail);
+
+
+/* =====================================================================
+   BATCHES — a tray/clutch of eggs set together.
+   Candling removals → fertility; hatch record → hatch rates;
+   optional sample weighing reuses the single-egg engine (analyse) on the
+   per-egg average; costs → profit, cost per chick, break-even.
+   ===================================================================== */
+Object.assign(T.en,{
+  tabBatches:"Batches", bNew:"New batch", bEdit:"Edit batch",
+  bHint:"A batch is a group of eggs set together. Track candling, removals, hatch rate and profit.",
+  bNameL:"Batch name", bCountL:"Eggs set",
+  bFreshL:"Fresh sample weight (optional)",
+  bFreshHint:"Weigh a few eggs together on day 0: enter the total grams and how many eggs were on the scale. This turns on weight-loss tracking for the whole batch.",
+  totalG:"Total weight (g)", eggsOnScale:"Eggs on scale",
+  saveBatch:"Save batch", delBatch:"Delete batch", confirmDelBatch:"Delete this batch and all its records?",
+  delRecord:"Delete", confirmDelRecord:"Delete this record?",
+  needCount:"Enter how many eggs were set",
+  bEmptyT:"No batches yet", bEmptyB:"Add a batch to track a whole clutch or tray: candling, removals, hatch rate and profit.",
+  sumBActive:"Active", sumBDue:"Action due", sumBRate:"Hatch rate",
+  secActive:"Active", secDone:"Completed", seasonT:"All completed batches",
+  ph_planned:"Planned", ph_incubating:"Incubating", ph_candleDue:"Candle now", ph_lockdown:"Lockdown", ph_hatchDue:"Hatch day", ph_done:"Completed",
+  inMachine:"In machine", fertility:"Fertility", hatchRate:"Hatch rate",
+  hof:"Hatch of fertile", hos:"Hatch of set", earlyDead:"Early dead",
+  bSet:"Set", bFertile:"Fertile", bHatched:"Hatched",
+  nextCandleOn:"Candle on day {d} · {date}", candleDueLine:"Candling due (day {d})",
+  hatchDueLine:"Record the hatch result", lockLine:"Lockdown · hatch {date}", startsOn:"Starts {date}", doneLine:"{h} of {n} hatched",
+  act_candle_T:"Candling due · day {d}",
+  act_candle:"Candle every egg now. Remove <b>clear</b> (infertile) eggs and any with a <b>blood ring</b> or no development, then record what you removed. <b>{n}</b> eggs are in the machine.",
+  act_inc_T:"Incubating · day {d} of {n}",
+  act_inc:"Next candling on <b>day {c}</b> ({date}). Lockdown on day {p}.",
+  act_inc_nocandle:"Lockdown on <b>day {p}</b> ({date}). Keep turning and hold temperature steady.",
+  act_lock_T:"Lockdown · day {d}",
+  act_lock:"Stop turning, raise humidity to 65–70% and keep the incubator closed. Expected hatch: <b>{date}</b>.",
+  act_hatch_T:"Hatch day",
+  act_hatch:"Give late chicks 24–48 h. When the hatch is over, record how many hatched and the app works out the hatch rate.",
+  act_plan_T:"Planned", act_plan:"This batch starts on <b>{date}</b>.",
+  act_done_T:"Completed · {p}% hatch of fertile",
+  act_done:"{h} chicks from {n} eggs set ({s}% of set).",
+  candleNow:"Candle now", recordHatch:"Record hatch",
+  candlingT:"Candling", candleTitle:"Candling result",
+  candleHint:"Day {d} · {n} eggs in the machine. Enter only the eggs you removed.",
+  clearL:"Clear / infertile", earlyL:"Early dead (blood ring)", otherL:"Cracked / other", noteL:"Note",
+  removedL:"Removed", leftL:"Left", noCandles:"No candling recorded yet.", saveCandle:"Save candling",
+  tooMany:"That's more eggs than are in the machine", planL:"Plan", preLock:"pre-lockdown",
+  weightT:"Weight loss · sample", weighSample:"Weigh sample", sampleTitle:"Weigh a sample",
+  sampleHint:"Put several eggs on the scale together. Weighing the same marked eggs each time is most accurate; a random handful also works — the app uses the average per egg.",
+  isFreshL:"This is the fresh weight (day 0)", avgEgg:"Average per egg: {g} g",
+  startWeightT:"Track weight loss for this batch",
+  startWeightB:"Weigh 5–10 eggs together every few days. The app turns the average into the same humidity advice and chart as a single egg.",
+  needSample:"Enter the total weight and number of eggs", needFreshFirst:"Record the fresh (day 0) weight first",
+  hatchT:"Hatch result", hatchTitle:"Record hatch",
+  hatchHint:"{n} eggs were in the machine at lockdown.",
+  hatchCalc:"Unhatched: {u} · Hatch of fertile ≈ {p}%",
+  hatchedL:"Chicks hatched", hatchDateL:"Hatch date",
+  breakoutL:"Unhatched eggs — breakout (optional)",
+  hClearL:"Clear (infertile missed at candling)", hDeadL:"Dead in shell", hPipL:"Pipped, not hatched",
+  unhatchedL:"Unhatched", saveHatch:"Save result", clearHatch:"Remove hatch result", confirmClearHatch:"Remove the hatch result?",
+  econT:"Costs & profit", editCosts:"Edit", costTitle:"Costs & sale",
+  costHint:"Electricity = machine watts × hours running × your share of the machine × price per kWh.",
+  currencyL:"Currency", eggPriceL:"Cost per egg", wattsL:"Machine power (avg W)", kwhL:"Price per kWh",
+  shareL:"Share of machine %", otherCostL:"Other costs", saleL:"Sale price per chick", soldL:"Chicks sold",
+  soldHint:"Leave “chicks sold” blank to use the number hatched.", saveCost:"Save",
+  energyCalc:"≈ {kwh} kWh over {d} days → {c}",
+  eggsCost:"Eggs", energyL:"Electricity", otherL2:"Other", totalCost:"Total cost", revenueL:"Sales",
+  profitL:"Profit", perChick:"Cost per chick", breakEven:"Break-even price", marginL:"Margin",
+  projectedNote:"Projected: {c} chicks expected ({r}% {basis}). Updates when you record the hatch.",
+  basisHist:"from your past batches", basisDef:"typical rate",
+  noCosts:"Add egg cost, machine power and sale price to see the profit.", addCosts:"Add costs",
+  insightsT:"Insights", timelineT:"Timeline",
+  in_lowFert:"Fertility is {p}%. Below ~70% usually points to the breeders: pair age and condition, diet (vitamin E, calcium) or eggs stored too long. Set eggs within 7 days, stored at 13–16 °C.",
+  in_early:"Early deaths are {p}% of fertile eggs. Common causes: long or warm storage, temperature spikes, rough handling or a dirty incubator. Check your thermometer against a second one.",
+  in_late:"{p}% of fertile eggs died late (in shell). Usually humidity (weight loss off target), late-stage overheating or poor ventilation.",
+  in_lateW:" Track a weight sample next time to rule humidity in or out.",
+  in_pip:"{n} chick(s) pipped but did not hatch — typical of low humidity at lockdown or opening the incubator during the hatch.",
+  in_great:"Excellent: {p}% hatch of fertile. Keep these settings as your baseline for this species.",
+  in_good:"Good result: {p}% hatch of fertile (a typical target is 80–90%).",
+  in_sample:"Tip: weigh a sample of 5–10 eggs every 3 days to steer humidity for the whole batch.",
+  in_loss:"At these numbers the batch loses money. Break-even is {b} per chick.",
+  in_profit:"Profit {p} ({m}% margin) · cost per chick {c}.",
+  in_energy:"Electricity is {p}% of the cost — a fuller machine spreads it over more eggs.",
+  in_candleMiss:"No candling recorded yet. Candling on day {d} removes clear eggs early so they don't spoil or skew humidity.",
+  in_compare:"Your average hatch of fertile is {p}% — this batch is {d}.",
+  above:"above it", below:"below it",
+  icsCandle:"🔦 Candle", icsLock:"🔒 Lockdown + RH 65–70%", icsHatch:"🐣 Expected hatch", icsWeigh:"⚖ Weigh sample",
+  shareBatchT:"Batch", eggsN:"{n} eggs", recorded:"Saved"
+});
+Object.assign(T.ar,{
+  tabBatches:"الدفعات", bNew:"دفعة جديدة", bEdit:"تعديل الدفعة",
+  bHint:"الدفعة مجموعة بيض وُضعت معًا. تابع الفحص بالضوء والاستبعاد ونسبة الفقس والربح.",
+  bNameL:"اسم الدفعة", bCountL:"عدد البيض الموضوع",
+  bFreshL:"وزن عينة طازجة (اختياري)",
+  bFreshHint:"زِن بضع بيضات معًا في اليوم 0: أدخل الوزن الكلي بالغرام وعدد البيض على الميزان. هذا يفعّل تتبّع فقدان الوزن للدفعة كاملة.",
+  totalG:"الوزن الكلي (غ)", eggsOnScale:"عدد البيض على الميزان",
+  saveBatch:"حفظ الدفعة", delBatch:"حذف الدفعة", confirmDelBatch:"حذف هذه الدفعة وكل سجلاتها؟",
+  delRecord:"حذف", confirmDelRecord:"حذف هذا السجل؟",
+  needCount:"أدخل عدد البيض الموضوع",
+  bEmptyT:"لا توجد دفعات بعد", bEmptyB:"أضف دفعة لتتبّع وجبة أو صينية كاملة: الفحص بالضوء والاستبعاد ونسبة الفقس والربح.",
+  sumBActive:"نشطة", sumBDue:"إجراء مستحق", sumBRate:"نسبة الفقس",
+  secActive:"النشطة", secDone:"المكتملة", seasonT:"كل الدفعات المكتملة",
+  ph_planned:"مجدولة", ph_incubating:"تحت التحضين", ph_candleDue:"افحص الآن", ph_lockdown:"الإغلاق", ph_hatchDue:"يوم الفقس", ph_done:"مكتملة",
+  inMachine:"في الجهاز", fertility:"الخصوبة", hatchRate:"نسبة الفقس",
+  hof:"فقس من المخصّب", hos:"فقس من الموضوع", earlyDead:"نفوق مبكر",
+  bSet:"الموضوع", bFertile:"مخصّب", bHatched:"فقس",
+  nextCandleOn:"الفحص في اليوم {d} · {date}", candleDueLine:"الفحص مستحق (اليوم {d})",
+  hatchDueLine:"سجّل نتيجة الفقس", lockLine:"الإغلاق · الفقس {date}", startsOn:"تبدأ {date}", doneLine:"فقس {h} من {n}",
+  act_candle_T:"الفحص بالضوء مستحق · اليوم {d}",
+  act_candle:"افحص كل بيضة الآن بالضوء. استبعد البيض <b>الصافي</b> (غير المخصّب) وأي بيضة فيها <b>حلقة دم</b> أو بلا نمو، ثم سجّل ما استبعدته. في الجهاز <b>{n}</b> بيضة.",
+  act_inc_T:"تحت التحضين · اليوم {d} من {n}",
+  act_inc:"الفحص القادم في <b>اليوم {c}</b> ({date}). الإغلاق في اليوم {p}.",
+  act_inc_nocandle:"الإغلاق في <b>اليوم {p}</b> ({date}). واصل التقليب وثبّت الحرارة.",
+  act_lock_T:"الإغلاق · اليوم {d}",
+  act_lock:"أوقف التقليب، ارفع الرطوبة إلى 65–70٪ وأبقِ الحاضنة مغلقة. الفقس المتوقع: <b>{date}</b>.",
+  act_hatch_T:"يوم الفقس",
+  act_hatch:"امنح الفراخ المتأخرة 24–48 ساعة. عند انتهاء الفقس سجّل عدد ما فقس ويحسب التطبيق نسبة الفقس.",
+  act_plan_T:"مجدولة", act_plan:"تبدأ هذه الدفعة في <b>{date}</b>.",
+  act_done_T:"مكتملة · {p}٪ فقس من المخصّب",
+  act_done:"{h} فرخًا من {n} بيضة موضوعة ({s}٪ من الموضوع).",
+  candleNow:"افحص الآن", recordHatch:"سجّل الفقس",
+  candlingT:"الفحص بالضوء", candleTitle:"نتيجة الفحص بالضوء",
+  candleHint:"اليوم {d} · في الجهاز {n} بيضة. أدخل فقط البيض الذي استبعدته.",
+  clearL:"صافٍ / غير مخصّب", earlyL:"نفوق مبكر (حلقة دم)", otherL:"مكسور / أخرى", noteL:"ملاحظة",
+  removedL:"المستبعد", leftL:"المتبقي", noCandles:"لم يُسجَّل فحص بعد.", saveCandle:"حفظ الفحص",
+  tooMany:"هذا أكثر من عدد البيض في الجهاز", planL:"الخطة", preLock:"قبل الإغلاق",
+  weightT:"فقدان الوزن · عينة", weighSample:"زِن عينة", sampleTitle:"وزن عينة",
+  sampleHint:"ضع عدة بيضات على الميزان معًا. وزن نفس البيضات المعلَّمة كل مرة أدق، وحفنة عشوائية تكفي أيضًا — يستخدم التطبيق متوسط البيضة.",
+  isFreshL:"هذا هو الوزن الطازج (اليوم 0)", avgEgg:"متوسط البيضة: {g} غ",
+  startWeightT:"تتبّع فقدان الوزن لهذه الدفعة",
+  startWeightB:"زِن 5–10 بيضات معًا كل بضعة أيام. يحوّل التطبيق المتوسط إلى نفس إرشادات الرطوبة والرسم البياني الخاصة بالبيضة الواحدة.",
+  needSample:"أدخل الوزن الكلي وعدد البيض", needFreshFirst:"سجّل الوزن الطازج (اليوم 0) أولًا",
+  hatchT:"نتيجة الفقس", hatchTitle:"تسجيل الفقس",
+  hatchHint:"كان في الجهاز {n} بيضة عند الإغلاق.",
+  hatchCalc:"لم يفقس: {u} · فقس من المخصّب ≈ {p}٪",
+  hatchedL:"عدد الفراخ الفاقسة", hatchDateL:"تاريخ الفقس",
+  breakoutL:"البيض غير الفاقس — الفحص بعد الكسر (اختياري)",
+  hClearL:"صافٍ (غير مخصّب فاتَ الفحص)", hDeadL:"نافق داخل القشرة", hPipL:"نقر ولم يفقس",
+  unhatchedL:"لم يفقس", saveHatch:"حفظ النتيجة", clearHatch:"إزالة نتيجة الفقس", confirmClearHatch:"إزالة نتيجة الفقس؟",
+  econT:"التكاليف والربح", editCosts:"تعديل", costTitle:"التكاليف والبيع",
+  costHint:"الكهرباء = قدرة الجهاز بالواط × ساعات التشغيل × حصتك من الجهاز × سعر الكيلوواط ساعة.",
+  currencyL:"العملة", eggPriceL:"تكلفة البيضة", wattsL:"قدرة الجهاز (متوسط واط)", kwhL:"سعر الكيلوواط ساعة",
+  shareL:"الحصة من الجهاز ٪", otherCostL:"تكاليف أخرى", saleL:"سعر بيع الفرخ", soldL:"الفراخ المباعة",
+  soldHint:"اترك «الفراخ المباعة» فارغًا لاستخدام عدد الفاقس.", saveCost:"حفظ",
+  energyCalc:"≈ {kwh} كيلوواط ساعة خلال {d} يومًا ← {c}",
+  eggsCost:"البيض", energyL:"الكهرباء", otherL2:"أخرى", totalCost:"إجمالي التكلفة", revenueL:"المبيعات",
+  profitL:"الربح", perChick:"تكلفة الفرخ", breakEven:"سعر التعادل", marginL:"الهامش",
+  projectedNote:"تقديري: متوقع {c} فرخًا ({r}٪ {basis}). يتحدّث عند تسجيل الفقس.",
+  basisHist:"من دفعاتك السابقة", basisDef:"نسبة نموذجية",
+  noCosts:"أضف تكلفة البيض وقدرة الجهاز وسعر البيع لرؤية الربح.", addCosts:"أضف التكاليف",
+  insightsT:"ملاحظات ذكية", timelineT:"الجدول الزمني",
+  in_lowFert:"الخصوبة {p}٪. أقل من ~70٪ يشير غالبًا إلى الطيور المنتجة: عمر الزوج وحالته، التغذية (فيتامين E، كالسيوم) أو تخزين البيض طويلًا. ضع البيض خلال 7 أيام مخزّنًا عند 13–16°م.",
+  in_early:"النفوق المبكر {p}٪ من البيض المخصّب. الأسباب الشائعة: تخزين طويل أو دافئ، تذبذب الحرارة، تداول خشن أو حاضنة غير نظيفة. قارن ميزان الحرارة بآخر.",
+  in_late:"{p}٪ من البيض المخصّب نفق متأخرًا (داخل القشرة). السبب غالبًا الرطوبة (فقد وزن خارج الهدف) أو ارتفاع الحرارة في المرحلة الأخيرة أو ضعف التهوية.",
+  in_lateW:" تتبّع عينة وزن في المرة القادمة لتأكيد دور الرطوبة أو استبعاده.",
+  in_pip:"{n} فرخ نقر ولم يفقس — نموذجي لانخفاض الرطوبة عند الإغلاق أو فتح الحاضنة أثناء الفقس.",
+  in_great:"ممتاز: {p}٪ فقس من المخصّب. اعتمد هذه الإعدادات كأساس لهذا النوع.",
+  in_good:"نتيجة جيدة: {p}٪ فقس من المخصّب (الهدف المعتاد 80–90٪).",
+  in_sample:"نصيحة: زِن عينة من 5–10 بيضات كل 3 أيام لضبط الرطوبة للدفعة كاملة.",
+  in_loss:"بهذه الأرقام الدفعة خاسرة. سعر التعادل {b} للفرخ.",
+  in_profit:"الربح {p} (هامش {m}٪) · تكلفة الفرخ {c}.",
+  in_energy:"الكهرباء {p}٪ من التكلفة — ملء الجهاز يوزّعها على بيض أكثر.",
+  in_candleMiss:"لم يُسجَّل فحص بعد. الفحص في اليوم {d} يستبعد البيض الصافي مبكرًا حتى لا يفسد أو يربك الرطوبة.",
+  in_compare:"متوسط فقسك من المخصّب {p}٪ — هذه الدفعة {d}.",
+  above:"أعلى منه", below:"أقل منه",
+  icsCandle:"🔦 فحص بالضوء", icsLock:"🔒 الإغلاق + رطوبة 65–70٪", icsHatch:"🐣 الفقس المتوقع", icsWeigh:"⚖ وزن عينة",
+  shareBatchT:"دفعة", eggsN:"{n} بيضة", recorded:"تم الحفظ"
+});
+
+const KEY_BATCH="drydown.batches.v1", KEY_COSTDEF="drydown.costDefaults";
+function loadBatches(){ try{ return JSON.parse(localStorage.getItem(KEY_BATCH))||[] }catch(e){ return [] } }
+function saveBatches(){ localStorage.setItem(KEY_BATCH, JSON.stringify(batches)); }
+let batches=loadBatches(), currentBatchId=null, editBatchId=null, editCandleId=null, editSampleId=null;
+const numV=id=>{ const x=parseFloat(normalizeNum(document.getElementById(id).value).replace(",",".")); return isNaN(x)?null:x; };
+const intV=id=>{ const x=parseInt(normalizeNum(document.getElementById(id).value)); return isNaN(x)?null:x; };
+const pct=(v,d=0)=>v==null||!isFinite(v)?"—":(v*100).toFixed(d);
+const pctV=v=>v==null||!isFinite(v)?"—":`${(v*100).toFixed(0)}<small>%</small>`;
+const IC=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+function costDefaults(){ try{ return JSON.parse(localStorage.getItem(KEY_COSTDEF))||{} }catch(e){ return {} } }
+function fmtMoney(v,cur){
+  if(v==null||!isFinite(v)) return "—";
+  const d=["BHD","KWD","OMR","JOD","TND","LYD","IQD"].includes((cur||"").toUpperCase())?3:2;
+  const s=Math.abs(v).toLocaleString(isRTL()?"ar":undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+  return (v<0?"−":"")+s+" "+(cur||"");
+}
+
+/* ---------- core maths ---------- */
+function candlePlan(b){
+  const p=b.pip||b.days;
+  const c1=Math.max(4,Math.round(b.days*0.27)), c2=Math.max(c1+2,Math.round(b.days*0.55)), c3=Math.max(c2+1,p-1);
+  return c3<p ? [c1,c2,c3] : [c1,c2];
+}
+function batchVirtualEgg(b){
+  return {id:b.id,name:b.name,species:b.species,setDate:b.setDate,days:b.days,pip:b.pip,fresh:b.fresh,
+    target:b.target||15,temp:b.temp||37.5,targetRH:b.targetRH||45,noHatcher:false,schedule:{mode:"everyN",n:3},
+    meas:(b.samples||[]).map(s=>({id:s.id,date:s.date,weight:s.total/s.n,rh:s.rh,temp:s.temp}))};
+}
+function batchStats(b){
+  const el=dayDiff(b.setDate,today()), p=b.pip||b.days;
+  const cs=[...(b.candles||[])].sort((x,y)=>x.date<y.date?-1:1);
+  const sum=k=>cs.reduce((a,c)=>a+(+c[k]||0),0);
+  const clear=sum("clear"), early=sum("early"), other=sum("other"), removed=clear+early+other;
+  const inMachine=Math.max(0,b.count-removed);
+  const h=b.hatch||null;
+  const hatched=h?(+h.hatched||0):null, hClear=h?(+h.clear||0):0, hDead=h?(+h.dead||0):0, hPip=h?(+h.pipped||0):0;
+  const infertile=clear+hClear, known=cs.length>0||!!h;
+  const fertile=Math.max(0,b.count-infertile-other);       // cracked/other eggs are not counted as fertile or infertile
+  const unhatched=h?Math.max(0,inMachine-hatched):null;
+  const lateDead=h?Math.max(0,unhatched-hClear):null;      // fertile eggs that failed after the last candling
+  const plan=candlePlan(b), doneDays=cs.map(c=>dayDiff(b.setDate,c.date));
+  let nextCandle=null;
+  for(let i=0;i<plan.length;i++){
+    const lo=plan[i]-2, hi=i<plan.length-1?plan[i+1]-1:p;
+    const done=doneDays.some(d=>d>=lo&&d<hi);
+    if(done||el>=hi) continue;                              // done, or its window already passed
+    nextCandle=plan[i]; break;
+  }
+  const candleDue=!h&&nextCandle!=null&&el>=nextCandle;
+  const phase=h?"done":el<0?"planned":el>=b.days?"hatchDue":el>=p?"lockdown":candleDue?"candleDue":"incubating";
+  return {el,p,cs,clear,early,other,removed,inMachine,h,hatched,hClear,hDead,hPip,infertile,known,fertile,unhatched,lateDead,
+    plan,doneDays,nextCandle,candleDue,phase,
+    fertility:known&&b.count?fertile/b.count:null,
+    hof:h&&fertile>0?hatched/fertile:null,
+    hos:h&&b.count?hatched/b.count:null,
+    earlyRate:known&&fertile>0?early/fertile:null,
+    lateRate:h&&fertile>0?lateDead/fertile:null};
+}
+function historyRates(excludeId){
+  const done=batches.filter(b=>b.hatch&&b.count>0&&b.id!==excludeId).map(b=>({b,s:batchStats(b)}));
+  if(!done.length) return {n:0,hof:null,hos:null,fert:null,set:0,hatched:0,fertile:0};
+  const set=done.reduce((a,x)=>a+x.b.count,0), hatched=done.reduce((a,x)=>a+x.s.hatched,0), fertile=done.reduce((a,x)=>a+x.s.fertile,0);
+  return {n:done.length,set,hatched,fertile,hos:hatched/set,hof:fertile?hatched/fertile:null,fert:fertile/set};
+}
+function batchEcon(b,s){
+  const c=b.cost||{}, cur=c.currency||costDefaults().currency||"BHD";
+  const has=["eggPrice","watts","sale","other"].some(k=>c[k]!=null&&c[k]!=="");
+  const end=b.hatch?b.hatch.date:addDays(b.setDate,b.days+1);
+  const days=Math.max(0,dayDiff(b.setDate,end));
+  const kw=(+c.watts||0)/1000*((c.share==null||c.share===""?100:+c.share)/100);
+  const kwh=kw*days*24, energy=kwh*(+c.kwh||0);
+  const eggCost=(+c.eggPrice||0)*b.count, other=+c.other||0, total=eggCost+energy+other;
+  const projected=!b.hatch, H=historyRates(b.id);
+  let chicks, rate, basis;
+  if(!projected) chicks=s.hatched;
+  else if(s.cs.length){ rate=H.hof!=null?H.hof:0.85; basis=H.hof!=null?"basisHist":"basisDef"; chicks=Math.round(s.inMachine*rate); }
+  else { rate=H.hos!=null?H.hos:0.7; basis=H.hos!=null?"basisHist":"basisDef"; chicks=Math.round(b.count*rate); }
+  let sold=(c.sold!=null&&c.sold!=="")?+c.sold:chicks;
+  if(projected) sold=Math.min(sold,chicks);           // can't sell more than the expected chicks
+  const revenue=sold*(+c.sale||0), profit=revenue-total;
+  return {has,cur,days,kwh,energy,eggCost,other,total,projected,chicks,rate,basis,sold,revenue,profit,
+    perChick:chicks>0?total/chicks:null, breakEven:sold>0?total/sold:null, margin:revenue>0?profit/revenue:null, hasSale:+c.sale>0};
+}
+
+/* ---------- list ---------- */
+const PHC={planned:"wait",incubating:"ok",candleDue:"slow",lockdown:"wait",hatchDue:"heat",done:"ok"};
+function batchDueLine(b,s){
+  if(s.phase==="done") return `<div class="due future">${IC("check")}<span>${t("doneLine",{h:s.hatched,n:b.count})}</span></div>`;
+  if(s.phase==="planned") return `<div class="due future">${IC("clock")}<span>${t("startsOn",{date:fmtD(b.setDate)})}</span></div>`;
+  if(s.phase==="hatchDue") return `<div class="due">${IC("clock")}<span>${t("hatchDueLine")}</span></div>`;
+  if(s.phase==="lockdown") return `<div class="due future">${IC("clock")}<span>${t("lockLine",{date:fmtD(addDays(b.setDate,b.days))})}</span></div>`;
+  if(s.phase==="candleDue") return `<div class="due" style="color:var(--slow)">${IC("bulb")}<span>${t("candleDueLine",{d:s.nextCandle})}</span></div>`;
+  if(s.nextCandle!=null) return `<div class="due future">${IC("bulb")}<span>${t("nextCandleOn",{d:s.nextCandle,date:fmtD(addDays(b.setDate,s.nextCandle))})}</span></div>`;
+  return `<div class="due future">${IC("clock")}<span>${t("lockLine",{date:fmtD(addDays(b.setDate,b.days))})}</span></div>`;
+}
+function batchCardHTML(b){
+  const s=batchStats(b), cls=PHC[s.phase];
+  const prog=Math.max(0,Math.min(100,s.el/b.days*100));
+  const inc=b.incubatorId&&incubators.find(i=>i.id===b.incubatorId);
+  const quick = s.phase==="done" ? "" :
+    (s.phase==="hatchDue"||s.phase==="lockdown")
+      ? `<button class="cbtn heat" onclick="event.stopPropagation();openHatch('${b.id}')" aria-label="${t("recordHatch")}">${IC("chick")}</button>`
+      : `<button class="cbtn heat" onclick="event.stopPropagation();openCandle('${b.id}')" aria-label="${t("candleNow")}">${IC("bulb")}</button>`;
+  return `<div class="egg" onclick="openBatch('${b.id}')">
+    <div class="top">
+      <div class="eggic ${cls}">${IC("eggs")}</div>
+      <div class="who"><div class="name">${esc(b.name||spName(b.species))}</div><div class="sp">${esc(spName(b.species))} · ${t("eggsN",{n:b.count})}</div></div>
+      <div class="pill ${cls}">${t("ph_"+s.phase)}</div>
+    </div>
+    <div class="metaline">
+      <div class="m">${t("day")}<b>${Math.max(0,Math.min(s.el,b.days))}/${b.days}</b></div>
+      <div class="m">${t("inMachine")}<b>${s.inMachine}/${b.count}</b></div>
+      <div class="m">${t("fertility")}<b>${s.fertility==null?"—":pct(s.fertility)+"%"}</b></div>
+      <div class="m">${t("hatchRate")}<b>${s.hof==null?"—":pct(s.hof)+"%"}</b></div>
+    </div>
+    ${s.phase==="done"?"":`<div class="prog"><i style="width:${prog}%"></i></div>`}
+    <div class="foot2">
+      <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+        ${batchDueLine(b,s)}
+        ${inc?`<div class="incl" onclick="event.stopPropagation();openIncDetail('${inc.id}')">${IC("box")}<span>${esc(inc.name)}</span></div>`:""}
+      </div>
+      <div class="acts">
+        ${b.fresh&&s.phase!=="done"?`<button class="cbtn edit" onclick="event.stopPropagation();openSample('${b.id}')" aria-label="${t("weighSample")}">${IC("scale")}</button>`:""}
+        ${quick}
+      </div>
+    </div></div>`;
+}
+function renderBatchList(){
+  const body=document.getElementById("batchBody"); if(!body) return;
+  if(!batches.length){
+    body.innerHTML=`<div class="empty"><div class="eic">${IC("eggs")}</div><b>${t("bEmptyT")}</b>${t("bEmptyB")}
+      <button class="btn" style="margin:18px auto 0;max-width:260px" onclick="openBatchModal()">${IC("plus")} ${t("bNew")}</button></div>`;
+    return;
+  }
+  const all=batches.map(b=>({b,s:batchStats(b)}));
+  const active=all.filter(x=>x.s.phase!=="done").sort((x,y)=>x.b.setDate<y.b.setDate?1:-1);
+  const done=all.filter(x=>x.s.phase==="done").sort((x,y)=>(x.b.hatch.date<y.b.hatch.date?1:-1));
+  const due=active.filter(x=>x.s.phase==="candleDue"||x.s.phase==="hatchDue").length;
+  const H=historyRates();
+  let season="";
+  if(H.n){
+    const econ=done.map(x=>batchEcon(x.b,x.s)).filter(e=>e.has&&e.hasSale);
+    const cur=econ.length?econ[0].cur:"";
+    const profit=econ.reduce((a,e)=>a+e.profit,0);
+    season=`<div class="sectionhead">${t("seasonT")} · ${H.n}</div>
+      <div class="grid" style="margin-top:0">
+        <div class="stat"><div class="l">${t("bSet")} → ${t("bHatched")}</div><div class="v">${H.set}<small> → </small>${H.hatched}</div></div>
+        <div class="stat"><div class="l">${t("fertility")}</div><div class="v">${pct(H.fert)}<small>%</small></div></div>
+        <div class="stat"><div class="l">${t("hof")}</div><div class="v" style="color:var(--ok)">${pct(H.hof)}<small>%</small></div></div>
+        <div class="stat"><div class="l">${econ.length?t("profitL"):t("hos")}</div><div class="v" style="${econ.length?`color:var(${profit>=0?"--ok":"--fast"})`:""}">${econ.length?`${fmtMoney(profit,cur).replace(" "+cur,"")}<small> ${cur}</small>`:pct(H.hos)+"<small>%</small>"}</div></div>
+      </div>`;
+  }
+  body.innerHTML=`
+    <div class="summary">
+      <div class="sumcard" style="cursor:default"><div class="ic" style="background:var(--heat)">${IC("eggs")}</div><div class="n">${active.length}</div><div class="l">${t("sumBActive")}</div></div>
+      <div class="sumcard" style="cursor:default"><div class="ic" style="background:var(--slow)">${IC("bulb")}</div><div class="n">${due}</div><div class="l">${t("sumBDue")}</div></div>
+      <div class="sumcard" style="cursor:default"><div class="ic" style="background:var(--ok)">${IC("chick")}</div><div class="n" style="font-size:22px">${H.hof==null?"—":pct(H.hof)+"%"}</div><div class="l">${t("sumBRate")}</div></div>
+    </div>
+    <div class="row-actions"><button class="btn" onclick="openBatchModal()">${IC("plus")} ${t("bNew")}</button></div>
+    ${active.length?`<div class="sectionhead">${t("secActive")}</div>`+active.map(x=>batchCardHTML(x.b)).join(""):""}
+    ${season}
+    ${done.length?`<div class="sectionhead">${t("secDone")}</div>`+done.map(x=>batchCardHTML(x.b)).join(""):""}`;
+}
+
+/* ---------- detail ---------- */
+function openBatch(id){
+  currentBatchId=id; renderBatchDetail();
+  document.getElementById("batchDetail").classList.add("open");
+}
+function closeBatch(){ document.getElementById("batchDetail").classList.remove("open"); renderBatchList(); }
+function renderBatchDetail(){
+  const b=batches.find(x=>x.id===currentBatchId); if(!b) return;
+  const s=batchStats(b);
+  document.getElementById("bdName").textContent=b.name||spName(b.species);
+  document.getElementById("bdNav").textContent=b.name||spName(b.species);
+  document.getElementById("bdSp").textContent=`${spName(b.species)} · ${t("eggsN",{n:b.count})} · ${fmtD(b.setDate)}`;
+  let ve=null,a=null;
+  if(b.fresh){ ve=batchVirtualEgg(b); a=analyse(ve); }
+  document.getElementById("batchDetailBody").innerHTML=
+    batchActionHTML(b,s)+funnelHTML(b,s)+ratesHTML(b,s)+candlingHTML(b,s)+weightHTML(b,s,ve,a)+hatchHTML(b,s)+econHTML(b,s)+insightsHTML(b,s,a)+batchTimelineHTML(b,s);
+  if(ve&&a) requestAnimationFrame(()=>drawChart(ve,a,"bchart"));
+}
+function batchActionHTML(b,s){
+  const hd=fmtD(addDays(b.setDate,b.days));
+  let v="v-ok",T_,body,btn="";
+  switch(s.phase){
+    case "planned": v="v-wait"; T_=t("act_plan_T"); body=t("act_plan",{date:fmtD(b.setDate)}); break;
+    case "candleDue": v="v-slow"; T_=t("act_candle_T",{d:s.nextCandle}); body=t("act_candle",{n:s.inMachine});
+      btn=`<button class="btn" style="margin-top:12px;width:100%" onclick="openCandle('${b.id}')">${IC("bulb")} ${t("candleNow")}</button>`; break;
+    case "incubating": T_=t("act_inc_T",{d:s.el,n:b.days});
+      body=s.nextCandle!=null?t("act_inc",{c:s.nextCandle,date:fmtD(addDays(b.setDate,s.nextCandle)),p:s.p}):t("act_inc_nocandle",{p:s.p,date:fmtD(addDays(b.setDate,s.p))}); break;
+    case "lockdown": v="v-wait"; T_=t("act_lock_T",{d:s.el}); body=t("act_lock",{date:hd});
+      btn=`<button class="btn ghost" style="margin-top:12px;width:100%" onclick="openHatch('${b.id}')">${IC("chick")} ${t("recordHatch")}</button>`; break;
+    case "hatchDue": v="v-fast"; T_=t("act_hatch_T"); body=t("act_hatch");
+      btn=`<button class="btn" style="margin-top:12px;width:100%" onclick="openHatch('${b.id}')">${IC("chick")} ${t("recordHatch")}</button>`; break;
+    default: T_=t("act_done_T",{p:pct(s.hof)}); body=t("act_done",{h:s.hatched,n:b.count,s:pct(s.hos)});
+  }
+  return `<div class="verdict ${v}"><div class="big"><span class="dot"></span>${T_}</div><div class="act">${body}</div>${btn}</div>`;
+}
+function funnelHTML(b,s){
+  const rows=[[t("bSet"),b.count,1,"var(--heat)"]];
+  rows.push([t("bFertile"),s.known?s.fertile:null,s.known?s.fertile/b.count:null,"var(--ok)"]);
+  if(!s.h) rows.push([t("inMachine"),s.inMachine,s.inMachine/b.count,"var(--water)"]);
+  else rows.push([t("bHatched"),s.hatched,s.hatched/b.count,"var(--slow)"]);
+  return `<div class="chartcard funnel">${rows.map(r=>`
+    <div class="frow"><div class="fl">${r[0]}</div>
+      <div class="fbar"><i style="width:${r[2]==null?0:Math.max(2,r[2]*100)}%;background:${r[3]}"></i></div>
+      <div class="fv">${r[1]==null?"—":r[1]}<small>${r[2]==null||r[2]===1?"":" · "+pct(r[2])+"%"}</small></div></div>`).join("")}</div>`;
+}
+function ratesHTML(b,s){
+  return `<div class="grid">
+    <div class="stat"><div class="l">${t("fertility")}</div><div class="v">${pctV(s.fertility)}</div></div>
+    <div class="stat"><div class="l">${t("hof")}</div><div class="v" style="color:var(--ok)">${pctV(s.hof)}</div></div>
+    <div class="stat"><div class="l">${t("hos")}</div><div class="v">${pctV(s.hos)}</div></div>
+    <div class="stat"><div class="l">${t("earlyDead")}</div><div class="v">${s.known?s.early:"—"}<small>${s.earlyRate==null?"":" · "+pct(s.earlyRate)+"%"}</small></div></div>
+  </div>`;
+}
+function candlingHTML(b,s){
+  const chips=s.plan.map((d,i)=>{
+    const done=s.doneDays.some(x=>x>=d-2&&x<(i<s.plan.length-1?s.plan[i+1]-1:s.p));
+    const cls=done?"done":(d===s.nextCandle&&s.candleDue?"due":"");
+    return `<span class="chip2 ${cls}">${done?IC("check"):""}${t("day")} ${d}${i===s.plan.length-1&&s.plan.length===3?" · "+t("preLock"):""}</span>`;
+  }).join("");
+  let left=b.count;
+  const rows=s.cs.map(c=>{
+    const rem=(+c.clear||0)+(+c.early||0)+(+c.other||0); left-=rem;
+    return `<tr onclick="openCandle('${b.id}','${c.id}')" style="cursor:pointer"><td class="l">${isRTL()?"ي":"d"}${dayDiff(b.setDate,c.date)} · ${fmtD(c.date)}${c.note?`<div style="font-size:12px;color:var(--muted)">${esc(c.note)}</div>`:""}</td>
+      <td>${c.clear||0}</td><td>${c.early||0}</td><td>${c.other||0}</td><td><b>${left}</b></td></tr>`;
+  }).join("");
+  return `<div class="sectionlabel">${t("candlingT")}<div class="acts">${s.h?"":`<button onclick="openCandle('${b.id}')">${t("candleNow")}</button>`}</div></div>
+    <div class="chips">${chips}</div>
+    ${s.cs.length?`<table><thead><tr><th class="l">${t("day")}</th><th>${t("clearL").split(" /")[0]}</th><th>${t("earlyDead")}</th><th>${t("otherL").split(" /")[0]}</th><th>${t("leftL")}</th></tr></thead><tbody>${rows}</tbody></table>`
+      :`<div class="timeline" style="color:var(--muted)">${t("noCandles")}</div>`}`;
+}
+function weightHTML(b,s,ve,a){
+  if(!b.fresh){
+    if(s.h) return "";
+    return `<div class="sectionlabel">${t("weightT")}</div>
+      <div class="timeline" style="line-height:1.5"><b style="font-family:var(--sans);display:block;margin-bottom:4px">${t("startWeightT")}</b>${t("startWeightB")}
+      <button class="btn ghost" style="margin-top:12px;width:100%" onclick="openSample('${b.id}')">${IC("scale")} ${t("weighSample")}</button></div>`;
+  }
+  const rows=[...(b.samples||[])].sort((x,y)=>x.date<y.date?-1:1).map(m=>{
+    const d=dayDiff(b.setDate,m.date), avg=m.total/m.n, al=(b.fresh-avg)/b.fresh*100, tl=targetLossAt(ve,d), dv=al-tl;
+    const dc=Math.abs(dv)<=(a.tol||1)?"on":(dv>0?"up":"down");
+    return `<tr onclick="openSample('${b.id}','${m.id}')" style="cursor:pointer"><td class="l">${isRTL()?"ي":"d"}${d} · ${fmtD(m.date)}</td><td>${avg.toFixed(2)}g<div style="font-size:11px;color:var(--muted)">${m.total}g ÷ ${m.n}</div></td>
+      <td>${al.toFixed(1)}%</td><td><span class="dev ${dc}">${dv>=0?"+":""}${dv.toFixed(1)}</span></td><td>${m.rh!=null&&m.rh!==""?m.rh+"%":"·"}</td></tr>`;
+  }).join("");
+  return `<div class="sectionlabel">${t("weightT")}<div class="acts">${s.h?"":`<button onclick="openSample('${b.id}')">${t("weighSample")}</button>`}</div></div>
+    ${s.h?"":verdictHTML(ve,a)}
+    ${chartHTML(ve,"bchart")}
+    <table><thead><tr><th class="l">${t("day")}</th><th>${t("weight")}</th><th>${t("lost")}</th><th>${t("vsIdeal")}</th><th>${t("rh")}</th></tr></thead>
+    <tbody><tr><td class="l">${isRTL()?"ي":"d"}0 · ${t("freshL").split(" (")[0]}</td><td>${b.fresh.toFixed(2)}g</td><td>0.0%</td><td>·</td><td>·</td></tr>${rows}</tbody></table>`;
+}
+function hatchHTML(b,s){
+  if(!s.h) return "";
+  const r=(l,v,c)=>`<div class="kv"><span>${l}</span><b${c?` style="color:${c}"`:""}>${v}</b></div>`;
+  return `<div class="sectionlabel">${t("hatchT")}<div class="acts"><button onclick="openHatch('${b.id}')">${t("editCosts")}</button></div></div>
+    <div class="group kvgroup">
+      ${r(t("hatchDateL"),fmtD(s.h.date))}
+      ${r(t("bHatched"),s.hatched,"var(--ok)")}
+      ${r(t("unhatchedL"),s.unhatched)}
+      ${s.hClear?r(t("hClearL"),s.hClear):""}${s.hDead?r(t("hDeadL"),s.hDead):""}${s.hPip?r(t("hPipL"),s.hPip):""}
+    </div>`;
+}
+function econHTML(b,s){
+  const e=batchEcon(b,s);
+  if(!e.has) return `<div class="sectionlabel">${t("econT")}</div>
+    <div class="timeline" style="line-height:1.5">${t("noCosts")}
+    <button class="btn ghost" style="margin-top:12px;width:100%" onclick="openCost('${b.id}')">${IC("coin")} ${t("addCosts")}</button></div>`;
+  const r=(l,v,st)=>`<div class="kv"><span>${l}</span><b${st?` style="${st}"`:""}>${v}</b></div>`;
+  return `<div class="sectionlabel">${t("econT")}<div class="acts"><button onclick="openCost('${b.id}')">${t("editCosts")}</button></div></div>
+    <div class="group kvgroup">
+      ${r(t("eggsCost")+` <small>(${b.count} × ${fmtMoney(+(b.cost.eggPrice||0),"")})</small>`,fmtMoney(e.eggCost,e.cur))}
+      ${r(t("energyL")+` <small>(${e.kwh.toFixed(1)} kWh)</small>`,fmtMoney(e.energy,e.cur))}
+      ${e.other?r(t("otherL2"),fmtMoney(e.other,e.cur)):""}
+      ${r(t("totalCost"),fmtMoney(e.total,e.cur),"font-weight:700")}
+      ${e.hasSale?r(t("revenueL")+` <small>(${e.sold} × ${fmtMoney(+b.cost.sale,"")})</small>`,fmtMoney(e.revenue,e.cur)):""}
+      ${e.hasSale?r(t("profitL"),fmtMoney(e.profit,e.cur),`color:var(${e.profit>=0?"--ok":"--fast"});font-size:19px`):""}
+      ${r(t("perChick"),fmtMoney(e.perChick,e.cur))}
+      ${e.hasSale?r(t("breakEven"),fmtMoney(e.breakEven,e.cur)):""}
+    </div>
+    ${e.projected?`<p class="groupfoot">${t("projectedNote",{c:e.chicks,r:pct(e.rate),basis:t(e.basis)})}</p>`:""}`;
+}
+function insightsHTML(b,s,a){
+  const L=[];   // [level, text]
+  const plan=s.plan;
+  if(!s.h&&!s.cs.length&&s.el>plan[0]+1) L.push(["warn",t("in_candleMiss",{d:plan[0]})]);
+  if(s.fertility!=null&&s.fertility<0.7) L.push(["warn",t("in_lowFert",{p:pct(s.fertility)})]);
+  if(s.earlyRate!=null&&s.earlyRate>0.1) L.push(["warn",t("in_early",{p:pct(s.earlyRate)})]);
+  if(s.lateRate!=null&&s.lateRate>0.15) L.push(["warn",t("in_late",{p:pct(s.lateRate)})+(b.fresh?"":t("in_lateW"))]);
+  if(s.h&&s.hPip>0) L.push(["warn",t("in_pip",{n:s.hPip})]);
+  if(s.hof!=null){ if(s.hof>=0.85) L.push(["ok",t("in_great",{p:pct(s.hof)})]); else if(s.hof>=0.75) L.push(["ok",t("in_good",{p:pct(s.hof)})]); }
+  const H=historyRates(b.id);
+  if(s.hof!=null&&H.hof!=null&&Math.abs(s.hof-H.hof)>=0.05) L.push(["info",t("in_compare",{p:pct(H.hof),d:t(s.hof>H.hof?"above":"below")})]);
+  if(!b.fresh&&!s.h) L.push(["info",t("in_sample")]);
+  const e=batchEcon(b,s);
+  if(e.has&&e.hasSale){
+    if(e.profit<0) L.push(["bad",t("in_loss",{b:fmtMoney(e.breakEven,e.cur)})]);
+    else L.push(["ok",t("in_profit",{p:fmtMoney(e.profit,e.cur),m:pct(e.margin),c:fmtMoney(e.perChick,e.cur)})]);
+  }
+  if(e.has&&e.total>0&&e.energy/e.total>0.35) L.push(["info",t("in_energy",{p:pct(e.energy/e.total)})]);
+  if(!L.length) return "";
+  const col={ok:"var(--ok)",warn:"var(--heat)",bad:"var(--fast)",info:"var(--slow)"};
+  return `<div class="sectionlabel">${t("insightsT")}</div>
+    <div class="group">${L.map(([lv,tx])=>`<div class="insight"><span class="idot" style="background:${col[lv]}">${IC(lv==="ok"?"check":lv==="info"?"spark":"alert")}</span><span>${tx}</span></div>`).join("")}</div>`;
+}
+function batchTimelineHTML(b,s){
+  const lines=s.plan.map(d=>`🔦 ${t("day")} ${d} · ${fmtD(addDays(b.setDate,d))}`);
+  lines.push(`🔒 ${t("day")} ${s.p} · ${fmtD(addDays(b.setDate,s.p))}`);
+  lines.push(`🐣 ${t("day")} ${b.days} · ${fmtD(addDays(b.setDate,b.days))}`);
+  return `<div class="sectionlabel">${t("timelineT")}</div><div class="timeline">${lines.join("<br>")}</div>`;
+}
+
+/* ---------- batch create / edit ---------- */
+function fillBatchSpecies(){ document.getElementById("b_species").innerHTML=SPECIES.map((s,i)=>`<option value="${i}">${isRTL()?s.ar:s.g}</option>`).join(""); }
+function applyBatchSpecies(){
+  const s=SPECIES[+document.getElementById("b_species").value];
+  document.getElementById("b_days").value=s.d; document.getElementById("b_target").value=s.l; document.getElementById("b_pip").value=Math.max(1,s.d-3);
+}
+function openBatchModal(id){
+  editBatchId=id||null; fillBatchSpecies();
+  document.getElementById("b_incubator").innerHTML=`<option value="">${t("noInc")}</option>`+incubators.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join("");
+  const b=id&&batches.find(x=>x.id===id);
+  document.getElementById("batchModalTitle").textContent=t(b?"bEdit":"bNew");
+  document.getElementById("batchDelBtn").style.display=b?"":"none";
+  if(b){
+    const si=Math.max(0,SPECIES.findIndex(s=>s.g===b.species));
+    document.getElementById("b_species").value=si;
+    document.getElementById("b_name").value=b.name||""; document.getElementById("b_count").value=b.count;
+    document.getElementById("b_date").value=b.setDate; document.getElementById("b_days").value=b.days;
+    document.getElementById("b_pip").value=b.pip; document.getElementById("b_target").value=b.target;
+    document.getElementById("b_incubator").value=b.incubatorId||"";
+    document.getElementById("b_freshTotal").value=b.fresh?(b.fresh*b.freshN).toFixed(1):""; document.getElementById("b_freshN").value=b.fresh?b.freshN:"";
+  } else {
+    const last=batches[0];
+    document.getElementById("b_species").value=last?Math.max(0,SPECIES.findIndex(s=>s.g===last.species)):0; applyBatchSpecies();
+    document.getElementById("b_name").value=""; document.getElementById("b_count").value=last?last.count:10;
+    document.getElementById("b_date").value=today(); document.getElementById("b_incubator").value=last&&last.incubatorId||"";
+    document.getElementById("b_freshTotal").value=""; document.getElementById("b_freshN").value="";
+  }
+  document.getElementById("batchModal").classList.add("open");
+}
+function saveBatch(){
+  const count=intV("b_count"), days=intV("b_days");
+  if(!count||count<1){ toast(t("needCount")); return; }
+  if(!days||days<1){ toast(t("needDays")); return; }
+  const sp=SPECIES[+document.getElementById("b_species").value], incId=document.getElementById("b_incubator").value||null;
+  const inc=incId&&incubators.find(i=>i.id===incId);
+  const ft=numV("b_freshTotal"), fn=intV("b_freshN");
+  const data={name:document.getElementById("b_name").value.trim(),species:sp.g,count,setDate:document.getElementById("b_date").value||today(),
+    days,pip:Math.min(days,intV("b_pip")||Math.max(1,days-3)),target:numV("b_target")||sp.l,incubatorId:incId,
+    temp:inc?inc.temp:37.5,targetRH:RH_MID[sp.k]||45};
+  if(ft&&fn){ data.fresh=ft/fn; data.freshN=fn; }
+  if(editBatchId){
+    const b=batches.find(x=>x.id===editBatchId);
+    if(!(ft&&fn)){ delete b.fresh; delete b.freshN; b.samples=[]; }
+    Object.assign(b,data);
+  } else {
+    const d=costDefaults();
+    batches.unshift(Object.assign({id:uid(),candles:[],samples:[],hatch:null,cost:{currency:d.currency||"BHD",watts:d.watts,kwh:d.kwh,share:d.share}},data));
+  }
+  saveBatches(); closeModal("batchModal"); toast(t("recorded"));
+  renderBatchList(); if(document.getElementById("batchDetail").classList.contains("open")) renderBatchDetail();
+}
+function deleteBatch(){
+  if(!editBatchId||!confirm(t("confirmDelBatch"))) return;
+  batches=batches.filter(b=>b.id!==editBatchId); saveBatches(); closeModal("batchModal");
+  document.getElementById("batchDetail").classList.remove("open"); renderBatchList();
+}
+
+/* ---------- candling ---------- */
+function openCandle(bid,cid){
+  currentBatchId=bid; editCandleId=cid||null;
+  const b=batches.find(x=>x.id===bid), c=cid&&b.candles.find(x=>x.id===cid);
+  document.getElementById("c_date").value=c?c.date:today();
+  ["clear","early","other"].forEach(k=>document.getElementById("c_"+k).value=c?(c[k]||0):0);
+  document.getElementById("c_note").value=c&&c.note||"";
+  document.getElementById("candleDelBtn").style.display=c?"":"none";
+  refreshCandleHint(); document.getElementById("candleModal").classList.add("open");
+}
+function candleCapacity(b){ const s=batchStats(b); const own=editCandleId?b.candles.find(x=>x.id===editCandleId):null;
+  return s.inMachine+(own?(+own.clear||0)+(+own.early||0)+(+own.other||0):0); }
+function refreshCandleHint(){
+  const b=batches.find(x=>x.id===currentBatchId); if(!b) return;
+  document.getElementById("candleHint").textContent=t("candleHint",{d:dayDiff(b.setDate,document.getElementById("c_date").value||today()),n:candleCapacity(b)});
+}
+function saveCandle(){
+  const b=batches.find(x=>x.id===currentBatchId); if(!b) return;
+  const rec={date:document.getElementById("c_date").value||today(),clear:intV("c_clear")||0,early:intV("c_early")||0,other:intV("c_other")||0,note:document.getElementById("c_note").value.trim()};
+  if(rec.clear+rec.early+rec.other>candleCapacity(b)){ toast(t("tooMany")); return; }
+  if(editCandleId) Object.assign(b.candles.find(x=>x.id===editCandleId),rec); else b.candles.push(Object.assign({id:uid()},rec));
+  saveBatches(); closeModal("candleModal"); toast(t("recorded")); renderBatchList(); renderBatchDetail();
+}
+function delCandle(bid,cid,fromModal){
+  if(!confirm(t("confirmDelRecord"))) return;
+  const b=batches.find(x=>x.id===bid); b.candles=b.candles.filter(c=>c.id!==cid); saveBatches();
+  if(fromModal) closeModal("candleModal"); renderBatchDetail(); renderBatchList();
+}
+
+/* ---------- sample weighing (several eggs at once) ---------- */
+function openSample(bid,sid){
+  currentBatchId=bid; editSampleId=sid||null;
+  const b=batches.find(x=>x.id===bid), m=sid&&b.samples.find(x=>x.id===sid);
+  const last=(b.samples||[]).slice(-1)[0], inc=b.incubatorId&&incubators.find(i=>i.id===b.incubatorId);
+  document.getElementById("s_total").value=m?m.total:"";
+  document.getElementById("s_n").value=m?m.n:(last?last.n:(b.freshN||5));
+  document.getElementById("s_date").value=m?m.date:today();
+  document.getElementById("s_rh").value=m&&m.rh!=null?m.rh:(last&&last.rh!=null?last.rh:(inc?inc.rh:(b.targetRH||45)));
+  document.getElementById("s_temp").value=(m&&m.temp!=null?+m.temp:(last&&last.temp!=null?+last.temp:(inc?inc.temp:(b.temp||37.5)))).toFixed(1);
+  const fresh=!b.fresh&&!m; document.getElementById("s_fresh").checked=fresh;
+  document.getElementById("s_fresh").closest(".switchrow").style.display=m?"none":"";
+  document.getElementById("sampleEnv").style.display=fresh?"none":"";
+  document.getElementById("sampleDelBtn").style.display=m?"":"none";
+  refreshSampleAvg(); document.getElementById("sampleModal").classList.add("open");
+}
+function refreshSampleAvg(){
+  const tt=numV("s_total"), n=intV("s_n");
+  document.getElementById("sampleAvg").textContent=tt&&n?t("avgEgg",{g:(tt/n).toFixed(2)}):"";
+}
+function saveSample(){
+  const b=batches.find(x=>x.id===currentBatchId); if(!b) return;
+  const total=numV("s_total"), n=intV("s_n");
+  if(!total||!n){ toast(t("needSample")); return; }
+  if(document.getElementById("s_fresh").checked){ b.fresh=total/n; b.freshN=n; }
+  else {
+    if(!b.fresh){ toast(t("needFreshFirst")); return; }
+    const rec={date:document.getElementById("s_date").value||today(),total,n,rh:numV("s_rh"),temp:numV("s_temp")};
+    b.samples=b.samples||[];
+    if(editSampleId) Object.assign(b.samples.find(x=>x.id===editSampleId),rec); else b.samples.push(Object.assign({id:uid()},rec));
+  }
+  saveBatches(); closeModal("sampleModal"); toast(t("recorded")); renderBatchList(); renderBatchDetail();
+}
+function delSample(bid,sid,fromModal){
+  if(!confirm(t("confirmDelRecord"))) return;
+  const b=batches.find(x=>x.id===bid); b.samples=b.samples.filter(m=>m.id!==sid); saveBatches();
+  if(fromModal) closeModal("sampleModal"); renderBatchDetail();
+}
+
+/* ---------- hatch ---------- */
+function openHatch(bid){
+  currentBatchId=bid; const b=batches.find(x=>x.id===bid), s=batchStats(b), h=b.hatch;
+  document.getElementById("h_date").value=h?h.date:(s.el>=b.days?addDays(b.setDate,b.days):today());
+  document.getElementById("h_hatched").value=h?h.hatched:s.inMachine;
+  ["clear","dead","pipped"].forEach(k=>document.getElementById("h_"+k).value=h?(h[k]||0):0);
+  document.getElementById("hatchDelBtn").style.display=h?"":"none";
+  refreshHatchHint(); document.getElementById("hatchModal").classList.add("open");
+}
+function refreshHatchHint(){
+  const b=batches.find(x=>x.id===currentBatchId); if(!b) return;
+  const s=batchStats(b), hh=intV("h_hatched")||0, hc=intV("h_clear")||0;
+  document.getElementById("hatchHint").textContent=t("hatchHint",{n:s.inMachine});
+  const fertile=b.count-s.clear-s.other-hc;
+  document.getElementById("hatchCalc").textContent=t("hatchCalc",{u:Math.max(0,s.inMachine-hh),p:fertile>0?pct(hh/fertile):"—"});
+}
+function saveHatch(){
+  const b=batches.find(x=>x.id===currentBatchId); if(!b) return;
+  const s=batchStats(b);
+  const rec={date:document.getElementById("h_date").value||today(),hatched:intV("h_hatched")||0,clear:intV("h_clear")||0,dead:intV("h_dead")||0,pipped:intV("h_pipped")||0};
+  if(rec.hatched>s.inMachine||rec.hatched+rec.clear+rec.dead+rec.pipped>s.inMachine){ toast(t("tooMany")); return; }
+  b.hatch=rec; if(b.cost&&b.cost.sold!=null&&b.cost.sold>rec.hatched) b.cost.sold=rec.hatched;
+  saveBatches(); closeModal("hatchModal"); toast(t("recorded")); renderBatchList(); renderBatchDetail();
+}
+function clearHatch(){
+  if(!confirm(t("confirmClearHatch"))) return;
+  const b=batches.find(x=>x.id===currentBatchId); b.hatch=null; saveBatches(); closeModal("hatchModal"); renderBatchList(); renderBatchDetail();
+}
+
+/* ---------- costs ---------- */
+function openCost(bid){
+  currentBatchId=bid; const b=batches.find(x=>x.id===bid), c=b.cost||{}, d=costDefaults();
+  const v=(x,dflt)=>x!=null&&x!==""?x:(dflt!=null?dflt:"");
+  document.getElementById("k_currency").value=v(c.currency,d.currency||"BHD");
+  document.getElementById("k_eggPrice").value=v(c.eggPrice);
+  document.getElementById("k_watts").value=v(c.watts,d.watts); document.getElementById("k_kwh").value=v(c.kwh,d.kwh);
+  document.getElementById("k_share").value=v(c.share,d.share!=null?d.share:100);
+  document.getElementById("k_other").value=v(c.other); document.getElementById("k_sale").value=v(c.sale,d.sale);
+  document.getElementById("k_sold").value=v(c.sold);
+  ["k_watts","k_kwh","k_share","k_currency"].forEach(id=>document.getElementById(id).oninput=refreshEnergyCalc);
+  refreshEnergyCalc(); document.getElementById("costModal").classList.add("open");
+}
+function refreshEnergyCalc(){
+  const b=batches.find(x=>x.id===currentBatchId); if(!b) return;
+  const w=numV("k_watts")||0, sh=numV("k_share"), p=numV("k_kwh")||0, cur=document.getElementById("k_currency").value.trim().toUpperCase();
+  const days=b.hatch?dayDiff(b.setDate,b.hatch.date):b.days+1, kwh=w/1000*((sh==null?100:sh)/100)*days*24;
+  document.getElementById("costEnergyCalc").textContent=w?t("energyCalc",{kwh:kwh.toFixed(1),d:days,c:fmtMoney(kwh*p,cur)}):"";
+}
+function saveCost(){
+  const b=batches.find(x=>x.id===currentBatchId); if(!b) return;
+  const c={currency:(document.getElementById("k_currency").value.trim()||"BHD").toUpperCase(),eggPrice:numV("k_eggPrice"),watts:numV("k_watts"),
+    kwh:numV("k_kwh"),share:numV("k_share"),other:numV("k_other"),sale:numV("k_sale"),sold:intV("k_sold")};
+  b.cost=c; saveBatches();
+  localStorage.setItem(KEY_COSTDEF,JSON.stringify({currency:c.currency,watts:c.watts,kwh:c.kwh,share:c.share,sale:c.sale}));
+  closeModal("costModal"); toast(t("recorded")); renderBatchDetail(); renderBatchList();
+}
+
+/* ---------- share + calendar ---------- */
+function shareBatch(bid){
+  const b=batches.find(x=>x.id===bid); if(!b) return; const s=batchStats(b), e=batchEcon(b,s);
+  const lines=[`🧺 ${b.name||spName(b.species)} (${spName(b.species)})`,
+    `${t("bSet")}: ${b.count} · ${t("inMachine")}: ${s.inMachine}`,
+    `${t("fertility")}: ${pct(s.fertility)}% · ${t("hof")}: ${pct(s.hof)}% · ${t("hos")}: ${pct(s.hos)}%`,
+    s.h?`${t("bHatched")}: ${s.hatched}`:`${t("ph_"+s.phase)} · ${t("day")} ${s.el}/${b.days}`];
+  if(e.has&&e.hasSale) lines.push(`${t("profitL")}: ${fmtMoney(e.profit,e.cur)} · ${t("perChick")}: ${fmtMoney(e.perChick,e.cur)}`);
+  const txt=lines.join("\n");
+  if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast(t("copied")));
+}
+function exportBatchICS(bid){
+  const b=batches.find(x=>x.id===bid); if(!b) return; const s=batchStats(b), name=b.name||spName(b.species);
+  const v=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//EggsTrack//Batch//EN","CALSCALE:GREGORIAN"];
+  const ev=(d,sum)=>{ const date=addDays(b.setDate,d); v.push("BEGIN:VEVENT","UID:"+uid()+"@eggstrack","DTSTART;VALUE=DATE:"+icsDate(date),"DTEND;VALUE=DATE:"+icsDate(addDays(date,1)),
+    "SUMMARY:"+sum+": "+name+" (d"+d+")","BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:"+name,"END:VALARM","END:VEVENT"); };
+  s.plan.forEach(d=>ev(d,t("icsCandle")));
+  if(b.fresh) for(let d=3; d<s.p; d+=3) ev(d,t("icsWeigh"));
+  ev(s.p,t("icsLock")); ev(b.days,t("icsHatch"));
+  v.push("END:VCALENDAR");
+  download(v.join("\r\n"),"text/calendar","eggstrack-"+name.replace(/\s+/g,"_")+".ics"); toast(t("icsDone"));
+}
+
+/* ---------- wiring into the app shell ---------- */
+function exportPayload(){ return {v:2,exportedAt:new Date().toISOString(),eggs,incubators,batches}; }
+const _paintChrome=paintChrome;
+paintChrome=function(){
+  _paintChrome();
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));
+  if(document.getElementById("batchScreen").classList.contains("open")) renderBatchList();
+  if(document.getElementById("batchDetail").classList.contains("open")) renderBatchDetail();
+};
+enableScreenBackSwipe(document.getElementById("batchDetail"),closeBatch);
+window.addEventListener("resize",()=>{ if(document.getElementById("batchDetail").classList.contains("open")) renderBatchDetail(); });
 
 /* Large title → compact nav bar title once it scrolls under the bar */
 document.querySelectorAll(".pane,.screen").forEach(el=>{
